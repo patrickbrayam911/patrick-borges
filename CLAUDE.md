@@ -8,7 +8,7 @@ Página de vendas em português para os serviços de desenvolvimento de Patrick 
 - Hospedagem e manutenção **opcionais**, por **10% do valor do projeto por mês**. Exemplo: projeto de R$ 600, pacote de R$ 60/mês. Não é desconto nem pagamento único.
 - Entrega em **até 48 horas, conforme o escopo acordado e recebimento dos materiais**. Aplicativos e sistemas mais complexos podem exigir prazo maior, definido na proposta.
 - Diferenciais: atendimento direto pelo WhatsApp sem compromisso, design personalizado e suporte.
-- Conversão exclusivamente pelo WhatsApp: **+55 41 99704-4628**. Links utilizam `https://wa.me/5541997044628`, mensagem codificada e abertura segura com `rel="noopener noreferrer"`.
+- Conversão exclusivamente pelo WhatsApp: **+55 41 8724-6128**. Links utilizam `https://wa.me/554187246128`, mensagem codificada e abertura segura com `rel="noopener noreferrer"`.
 - Identidade visual chamativa, preto e laranja, com animações intensas.
 - Cliente ainda não possui logo, fotos, portfólio ou depoimentos. Não inventar trabalhos, avaliações ou resultados.
 

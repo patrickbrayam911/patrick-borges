@@ -9,7 +9,7 @@ import verticeImg from './assets/projetos/Vertice.jpg';
 import casaFirmeImg from './assets/projetos/CasaFirme.jpg';
 import aureaImg from './assets/projetos/Aurea.jpg';
 
-const whatsapp = (message = 'Olá, Patrick! Quero conversar sobre um projeto para meu negócio.') => `https://wa.me/5541997044628?text=${encodeURIComponent(message)}`;
+const whatsapp = (message = 'Olá, Patrick! Quero conversar sobre um projeto para meu negócio.') => `https://wa.me/554187246128?text=${encodeURIComponent(message)}`;
 const Arrow = () => <span aria-hidden="true">↗</span>;
 function ContactLink({ children = 'Vamos tirar sua ideia do papel', className = '', message }) {
   return <a className={`button ${className}`} href={whatsapp(message)} target="_blank" rel="noopener noreferrer">{children}<Arrow /></a>;

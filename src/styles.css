@@ -576,6 +576,14 @@ p { line-height: 1.7; }
   color: var(--neon-blue);
   transform: translateY(-2px);
 }
+.project-link-private,
+.project-link-private:hover {
+  color: #a2a2ba;
+  border-style: dashed;
+  border-color: #2d2d44;
+  transform: none;
+  cursor: default;
+}
 .project-cta {
   background: var(--accent-gradient);
   color: #05050a;

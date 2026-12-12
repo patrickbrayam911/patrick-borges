@@ -3,7 +3,7 @@ import SpotlightCard from './components/SpotlightCard.jsx';
 import GradientText from './components/GradientText.jsx';
 import CardSwap, { Card } from './components/CardSwap.jsx';
 
-import siloeImg from './assets/projetos/Siloe.jpg';
+import pilatesImg from './assets/projetos/pilates.jpg';
 import brasaImg from './assets/projetos/brasabuguer.jpg';
 import verticeImg from './assets/projetos/Vertice.jpg';
 import casaFirmeImg from './assets/projetos/CasaFirme.jpg';
@@ -23,15 +23,16 @@ const services = [
 
 const projects = [
   {
-    id: 'siloe',
-    name: 'Siloe Fisioterapia e Pilates',
+    // Cliente real: sem nome, sem link e com imagem anonimizada (logo e slogan borrados).
+    id: 'pilates',
+    name: 'Estúdio de Pilates e Fisioterapia',
     badge: 'Cliente real',
     isReal: true,
     category: 'Página de vendas',
     niche: 'Saúde & Bem-estar',
-    image: siloeImg,
-    url: 'https://siloe-pilates.vercel.app/',
-    description: 'Página de vendas responsiva para clínica de fisioterapia e pilates, com animações fluidas, vídeo integrado e conversão direta para agendamentos.',
+    image: pilatesImg,
+    url: null,
+    description: 'Página de vendas responsiva para um estúdio de pilates e fisioterapia, com animações fluidas, vídeo integrado e conversão direta para agendamentos. O nome e os dados da cliente não são divulgados.',
     highlights: ['Responsivo', 'Animações & Vídeo', 'CTA WhatsApp'],
   },
   {
@@ -180,9 +181,13 @@ export default function App() {
               {currentProject.highlights.map((tag) => <span key={tag}>{tag}</span>)}
             </div>
             <div className="project-actions">
-              <a className="project-link" href={currentProject.url} target="_blank" rel="noopener noreferrer">
-                Ver projeto <Arrow />
-              </a>
+              {currentProject.url ? (
+                <a className="project-link" href={currentProject.url} target="_blank" rel="noopener noreferrer">
+                  Ver projeto <Arrow />
+                </a>
+              ) : (
+                <span className="project-link project-link-private">🔒 Dados da cliente preservados</span>
+              )}
               <a className="project-cta" href={whatsapp(`Olá, Patrick! Vi o projeto ${currentProject.name} no seu portfólio e quero algo parecido para o meu negócio.`)} target="_blank" rel="noopener noreferrer">
                 Quero um assim <Arrow />
               </a>

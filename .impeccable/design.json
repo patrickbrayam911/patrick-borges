@@ -1,0 +1,411 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T14:58:47+00:00",
+  "title": "Design System: Patrick Borges",
+  "extensions": {
+    "colorMeta": {
+      "terra": {
+        "role": "neutral",
+        "displayName": "Terra",
+        "canonical": "#EEF1EB",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#242524",
+          "#414240",
+          "#60625F",
+          "#81837F",
+          "#A4A6A1",
+          "#C7CAC5",
+          "#EDF0EA"
+        ]
+      },
+      "quadra": {
+        "role": "neutral",
+        "displayName": "Quadra",
+        "canonical": "#E3E8E0",
+        "tonalRamp": [
+          "#0B0B0A",
+          "#242623",
+          "#41433F",
+          "#60625E",
+          "#80837E",
+          "#A3A6A0",
+          "#C6CBC4",
+          "#EBF0E8"
+        ]
+      },
+      "rua": {
+        "role": "neutral",
+        "displayName": "Rua",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#0B0B0B",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#A5A5A5",
+          "#C9C9C9",
+          "#EEEEEE"
+        ]
+      },
+      "contorno": {
+        "role": "neutral",
+        "displayName": "Contorno",
+        "canonical": "#D3D9CF",
+        "tonalRamp": [
+          "#0A0C09",
+          "#242622",
+          "#40433E",
+          "#5F625D",
+          "#80847D",
+          "#A2A79F",
+          "#C6CBC2",
+          "#EBF1E7"
+        ]
+      },
+      "contorno-forte": {
+        "role": "neutral",
+        "displayName": "Contorno forte",
+        "canonical": "#BFC8BB",
+        "tonalRamp": [
+          "#0A0C09",
+          "#232621",
+          "#3F443D",
+          "#5E635B",
+          "#7E857B",
+          "#A0A89C",
+          "#C3CCBF",
+          "#E9F1E6"
+        ]
+      },
+      "agua": {
+        "role": "neutral",
+        "displayName": "Água",
+        "canonical": "#A6D0EE",
+        "tonalRamp": [
+          "#030C14",
+          "#172732",
+          "#304553",
+          "#4B6577",
+          "#68879D",
+          "#86AAC4",
+          "#A5CFED",
+          "#CEF4FF"
+        ]
+      },
+      "parque": {
+        "role": "neutral",
+        "displayName": "Parque",
+        "canonical": "#C8E4B8",
+        "tonalRamp": [
+          "#070D05",
+          "#1F281A",
+          "#3A4633",
+          "#57674E",
+          "#76896B",
+          "#97AD8A",
+          "#B8D3A9",
+          "#DEF8CE"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#0F1B2D",
+        "tonalRamp": [
+          "#030B1A",
+          "#192537",
+          "#374354",
+          "#576272",
+          "#798392",
+          "#9DA6B3",
+          "#C2CAD5",
+          "#E9EFF8"
+        ]
+      },
+      "tinta-2": {
+        "role": "neutral",
+        "displayName": "Tinta 2",
+        "canonical": "#46546A",
+        "tonalRamp": [
+          "#050B18",
+          "#1B2536",
+          "#364356",
+          "#546278",
+          "#768397",
+          "#9AA6B9",
+          "#BFCADB",
+          "#E6EFFE"
+        ]
+      },
+      "sinal": {
+        "role": "primary",
+        "displayName": "Azul-placa",
+        "canonical": "#1E46E6",
+        "tonalRamp": [
+          "#090051",
+          "#060081",
+          "#0D24B3",
+          "#1F48E7",
+          "#4374FF",
+          "#6B9DFF",
+          "#95C5FF",
+          "#C1ECFF"
+        ]
+      },
+      "sinal-escuro": {
+        "role": "primary",
+        "displayName": "Azul-placa escuro",
+        "canonical": "#1532B4",
+        "tonalRamp": [
+          "#07004D",
+          "#06007A",
+          "#112BAA",
+          "#2E54CA",
+          "#527BE5",
+          "#7AA1FF",
+          "#A3C7FF",
+          "#CEEEFF"
+        ]
+      },
+      "sinal-claro": {
+        "role": "primary",
+        "displayName": "Azul-placa claro",
+        "canonical": "#E4E9FF",
+        "tonalRamp": [
+          "#0A0B0F",
+          "#23252B",
+          "#40414A",
+          "#5E616C",
+          "#7E828F",
+          "#A0A4B5",
+          "#C4C8DC",
+          "#E8EDFF"
+        ]
+      },
+      "placa-verde": {
+        "role": "secondary",
+        "displayName": "Verde-placa",
+        "canonical": "#0B6B45",
+        "tonalRamp": [
+          "#001302",
+          "#003015",
+          "#00512F",
+          "#1D724D",
+          "#4E936F",
+          "#78B594",
+          "#A3D7BA",
+          "#CEFBE1"
+        ]
+      },
+      "amarelo": {
+        "role": "tertiary",
+        "displayName": "Amarelo de faixa",
+        "canonical": "#FFC738",
+        "tonalRamp": [
+          "#160800",
+          "#352100",
+          "#583D00",
+          "#7D5B00",
+          "#A47B00",
+          "#CC9D1E",
+          "#F7C034",
+          "#FFE770"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o título da chegada."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de itens, projetos e paradas."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Textos corridos."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de mapa e topo da placa, em caixa-alta."
+      }
+    },
+    "shadows": [
+      {
+        "name": "folha",
+        "value": "0 18px 40px -14px rgba(15, 27, 45, 0.28), 0 2px 6px rgba(15, 27, 45, 0.08)",
+        "purpose": "Folhas sobre o mapa."
+      },
+      {
+        "name": "leve",
+        "value": "0 8px 20px -10px rgba(15, 27, 45, 0.25), 0 1px 3px rgba(15, 27, 45, 0.06)",
+        "purpose": "Legenda, mapa de projetos, controles."
+      },
+      {
+        "name": "botao",
+        "value": "0 6px 14px -6px rgba(30, 70, 230, 0.55)",
+        "purpose": "Botão azul."
+      },
+      {
+        "name": "placa",
+        "value": "0 22px 40px -18px rgba(21, 50, 180, 0.6)",
+        "purpose": "Placa de preços."
+      }
+    ],
+    "motion": [
+      {
+        "name": "saida",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Ease-out exponencial de toda a página."
+      },
+      {
+        "name": "chegada",
+        "value": "1.5s",
+        "purpose": "Aproximação do mapa até o pino (escala 0.66 a 1)."
+      },
+      {
+        "name": "revelacao",
+        "value": "0.5s a 0.8s, atraso de 0.95s a 1.25s",
+        "purpose": "Pino, cartão e rota depois da aproximação."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "pequeno",
+        "value": "379px"
+      },
+      {
+        "name": "celular",
+        "value": "699px"
+      },
+      {
+        "name": "tablet",
+        "value": "700px"
+      },
+      {
+        "name": "computador",
+        "value": "960px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "botao",
+      "description": "Ação principal: chamar no WhatsApp.",
+      "html": "<a class=\"ds-botao\" href=\"#\">Chamar no WhatsApp</a>",
+      "css": ".ds-botao{font-family:'Overpass Variable',Overpass,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:#1E46E6;color:#fff;font-weight:700;font-size:16px;text-decoration:none;box-shadow:0 6px 14px -6px rgba(30,70,230,.55);transition:background-color .2s,transform .2s}.ds-botao:hover{background:#1532B4;transform:translateY(-1px)}.ds-botao:active{transform:none}.ds-botao:focus-visible{outline:3px solid #0F1B2D;outline-offset:3px}"
+    },
+    {
+      "name": "Botão de linha",
+      "kind": "button",
+      "refersTo": "botao-linha",
+      "description": "Ação secundária, como \"Ver preços\".",
+      "html": "<a class=\"ds-botao-linha\" href=\"#\">Ver preços</a>",
+      "css": ".ds-botao-linha{font-family:'Overpass Variable',Overpass,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;border:2px solid #BFC8BB;color:#0F1B2D;font-weight:700;font-size:16px;text-decoration:none;transition:color .2s,border-color .2s}.ds-botao-linha:hover{color:#1E46E6;border-color:#1E46E6;background:#fff}.ds-botao-linha:active{transform:translateY(1px)}.ds-botao-linha:focus-visible{outline:3px solid #0F1B2D;outline-offset:3px}"
+    },
+    {
+      "name": "Botão claro",
+      "kind": "button",
+      "refersTo": "botao-claro",
+      "description": "Ação dentro da placa azul.",
+      "html": "<div class=\"ds-fundo\"><a class=\"ds-botao-claro\" href=\"#\">Quero o Profissional</a></div>",
+      "css": ".ds-fundo{background:#1E46E6;padding:16px;border-radius:12px}.ds-botao-claro{font-family:'Overpass Variable',Overpass,system-ui,sans-serif;display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:12px;background:#fff;color:#1E46E6;font-weight:700;text-decoration:none}.ds-botao-claro:hover{background:#E4E9FF;color:#1532B4}.ds-botao-claro:active{transform:translateY(1px)}.ds-botao-claro:focus-visible{outline:3px solid #fff;outline-offset:3px}"
+    },
+    {
+      "name": "Cartão de lugar",
+      "kind": "card",
+      "refersTo": "cartao-lugar",
+      "description": "Assinatura: a folha do Patrick sobre o mapa.",
+      "html": "<article class=\"ds-lugar\"><div class=\"ds-cab\"><span class=\"ds-av\">PB</span><div><p class=\"ds-nome\">Patrick Borges</p><p class=\"ds-tipo\">Sites, apps, sistemas e IA, em Curitiba</p></div></div><p class=\"ds-frase\">Eu desenho, programo e respondo. Sem agência, sem intermediário.</p></article>",
+      "css": ".ds-lugar{font-family:'Overpass Variable',Overpass,system-ui,sans-serif;max-width:412px;padding:24px;border-radius:20px;background:#fff;color:#0F1B2D;box-shadow:0 18px 40px -14px rgba(15,27,45,.28),0 2px 6px rgba(15,27,45,.08)}.ds-cab{display:flex;gap:14px;align-items:center}.ds-av{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:#1E46E6;color:#fff;font-weight:800;font-size:20px}.ds-nome{margin:0;font-weight:800;font-size:22px;letter-spacing:-.02em}.ds-tipo{margin:2px 0 0;color:#46546A;font-size:15px}.ds-frase{margin:14px 0 0;line-height:1.5}"
+    },
+    {
+      "name": "Placa de preços",
+      "kind": "custom",
+      "refersTo": "placa",
+      "description": "Assinatura: cada pacote é uma saída da placa.",
+      "html": "<div class=\"ds-placa\"><p class=\"ds-topo\">Sites</p><div class=\"ds-saida\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" aria-hidden=\"true\"><path d=\"M7 19V12a4 4 0 0 1 4-4h7M14 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-n\">Essencial<small>Para começar a aparecer</small></span><span class=\"ds-v\">R$ 600</span></div></div>",
+      "css": ".ds-placa{font-family:'Overpass Variable',Overpass,system-ui,sans-serif;border-radius:20px;color:#fff;background:#1E46E6;padding:18px 24px 10px;box-shadow:inset 0 0 0 7px #1E46E6,inset 0 0 0 10px #fff,0 22px 40px -18px rgba(21,50,180,.6)}.ds-topo{margin:0;padding:6px 6px 12px;font-weight:800;font-size:15px;letter-spacing:.2em;text-transform:uppercase}.ds-saida{display:grid;grid-template-columns:30px 1fr auto;align-items:center;gap:14px;padding:18px 6px;border-top:2px solid rgba(255,255,255,.4)}.ds-n{font-weight:800;font-size:26px;letter-spacing:-.02em}.ds-n small{display:block;font-weight:500;font-size:14px;letter-spacing:0;color:#DCE3FF}.ds-v{font-weight:800;font-size:34px;font-variant-numeric:tabular-nums}"
+    },
+    {
+      "name": "Pino",
+      "kind": "custom",
+      "refersTo": "sinal",
+      "description": "O \"p\" de pin: haste e cabeça em anel, miolo amarelo.",
+      "html": "<span class=\"ds-pino\"><svg viewBox=\"0 0 48 64\" width=\"20\" height=\"27\" aria-hidden=\"true\"><circle cx=\"27\" cy=\"19\" r=\"13\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"8\"/><path d=\"M14 19 V58\" stroke=\"currentColor\" stroke-width=\"8\" stroke-linecap=\"round\"/><circle cx=\"27\" cy=\"19\" r=\"4.5\" fill=\"#FFC738\"/></svg></span>",
+      "css": ".ds-pino{display:inline-block;color:#1E46E6;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 10px 8px rgba(15,27,45,.28))}.ds-pino svg{width:46px;height:61px}"
+    },
+    {
+      "name": "Selo",
+      "kind": "chip",
+      "refersTo": "selo",
+      "description": "Marca o tipo do projeto.",
+      "html": "<span class=\"ds-selo\">Mostruário</span> <span class=\"ds-selo ds-real\">Cliente real</span>",
+      "css": ".ds-selo{font-family:'Overpass Variable',Overpass,system-ui,sans-serif;display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#EEF1EB;border:1px solid #D3D9CF;color:#46546A}.ds-real{background:#E1F0D8;border-color:#B5D8A3;color:#2B5E28}"
+    },
+    {
+      "name": "Controle de mapa",
+      "kind": "button",
+      "refersTo": "controle",
+      "description": "Anterior/próximo do carrossel, como o zoom de um mapa.",
+      "html": "<button class=\"ds-controle\" aria-label=\"Próximo projeto\"><svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button>",
+      "css": ".ds-controle{width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:12px;border:1px solid #BFC8BB;background:#fff;color:#0F1B2D;cursor:pointer;box-shadow:0 8px 20px -10px rgba(15,27,45,.25),0 1px 3px rgba(15,27,45,.06)}.ds-controle:hover{color:#1E46E6;border-color:#1E46E6}.ds-controle:active{transform:translateY(1px)}.ds-controle:focus-visible{outline:3px solid #0F1B2D;outline-offset:3px}.ds-controle:disabled{opacity:.4;cursor:default}"
+    }
+  ],
+  "narrative": {
+    "northStar": "O Mapa da Cidade",
+    "overview": "O site é um mapa urbano moderno visto de dia, e o Patrick é o pino que se destaca nele. Tudo vem da cartografia: o\nchão da página é a terra do mapa, as seções são separadas por avenidas, os projetos são pinos e os preços aparecem\nnuma placa de rua. A ideia que o visitante entende primeiro é a promessa do negócio: \"coloco o seu negócio no mapa,\ne você fala direto comigo\".\n\nO mundo é claro porque o visitante decide pelo celular, de dia, dentro do próprio comércio. A cor de ação é o\nazul das placas de indicação: sério, legível e sem cara de tecnologia. Ficaram de fora, por decisão do Patrick, o\nvisual infantil de brinquedo, o fundo escuro com neon, a cara de template, de agência cara, de \"hacker\" e a\nanimação exagerada.",
+    "keyCharacteristics": [
+      "Mapa vetorial claro em tela cheia na chegada, com aproximação até o pino \"p\".",
+      "Um único azul de ação, o azul-placa, para pino, rota e botões.",
+      "Letra de placa de rodovia (Overpass) pesada nos títulos.",
+      "Folhas brancas flutuando sobre o mapa, como nos apps de mapa.",
+      "Preço numa placa de rua, com uma saída por pacote."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Pino Único",
+        "body": "No mapa, só o Patrick e o projeto selecionado ficam em azul-placa; os outros pinos ficam em Tinta 2 até serem ativados. O azul marca presença e ação, nunca decoração.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Letra de Placa",
+        "body": "Toda a página usa a Overpass. Preços usam números tabulares. Tracking nunca abaixo de -0.04em, e nenhum texto acima de 6rem.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Avenida",
+        "body": "As seções se separam por uma avenida: faixa branca de 18px com contorno #D3D9CF de 3px em cima e embaixo. Nada de linhas finas nem degradês como divisores.",
+        "section": "layout"
+      },
+      {
+        "name": "A Regra da Folha sobre o Mapa",
+        "body": "Sombra só em folha que flutua sobre o mapa ou em placa. Seções e textos ficam no chão.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** usar o azul-placa (#1E46E6) só para ação e presença: pino do Patrick, rota, botões, placa.",
+      "**Do** separar seções com a avenida de 18px.",
+      "**Do** marcar todo mostruário como \"Mostruário\" e todo cliente real como \"Cliente real\", sem pino, nome nem link.",
+      "**Do** mostrar preço em placa, com números tabulares.",
+      "**Do** manter a chegada estática quando o sistema pede movimento reduzido."
+    ],
+    "donts": [
+      "**Don't** usar fundo escuro com neon nem visual de brinquedo: foram as anti-referências do Patrick.",
+      "**Don't** colocar etiqueta ou \"sobretítulo\" acima de títulos, texto em degradê, vidro desfocado de enfeite ou sombras duras sem desfoque.",
+      "**Don't** usar o amarelo como fundo de área grande nem como cor de texto.",
+      "**Don't** usar o separador \"·\" no meio de frases em Overpass: o ponto cola na palavra seguinte; use vírgula ou quebre a linha.",
+      "**Don't** inventar depoimentos, números de clientes ou avaliações."
+    ]
+  }
+}

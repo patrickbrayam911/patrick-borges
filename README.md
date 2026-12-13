@@ -10,6 +10,11 @@ numa placa de rua e uma rota leva até a conversa.
 
 **Ver online:** a publicar.
 
+> **Três versões em teste.** Este README descreve a primeira, o mapa (`index.html`). As outras duas são a capa de
+> revista (`revista.html`) e o **estúdio escuro** (`estudio.html`), a mais recente: uma visita ao estúdio do Patrick
+> à noite, com 6 fotos geradas no Higgsfield em tela cheia. O estado de cada uma e o próximo passo estão em
+> [CONTINUAR.md](CONTINUAR.md).
+
 ## Destaques
 
 - **Um mapa desenhado por código.** O `tools/gerar-mapa.py` desenha a cidade em SVG: bairros como células de Voronoi,
@@ -47,12 +52,18 @@ npm run mapa      # redesenha src/assets/mapa.svg
 ## Estrutura
 
 ```
-index.html              # conteúdo da página inteira
+index.html              # versão do mapa
+revista.html            # versão capa de revista
+estudio.html            # versão estúdio escuro
 src/
 ├─ main.js              # chegada animada, WhatsApp, pinos e carrossel, rota
 ├─ styles.css           # o mundo do mapa (cores, fonte, componentes, responsivo)
+├─ revista.js · revista.css
+├─ estudio.js · estudio.css
 └─ assets/mapa.svg      # o mapa desenhado pelo tools/gerar-mapa.py
 public/
+├─ estudio/*.jpg        # as 6 cenas originais do Higgsfield (2688×1520)
+├─ estudio/web/*.webp   # as mesmas cenas em 1200, 1800 e 2688 px (tools/gerar-cenas.py)
 ├─ projetos/*.webp      # prints dos projetos (960×600)
 ├─ og-image.png         # imagem de compartilhamento (origem: tools/og-image.html)
 └─ favicon.svg          # o "p" de pin (+ PNGs de 32 e 180 px)
@@ -67,6 +78,9 @@ PRODUCT.md · DESIGN.md  # o negócio e o sistema visual
 - `public/projetos/*.webp`: prints dos próprios mostruários do Patrick, tirados dos READMEs de cada repositório; o do
   estúdio de pilates é a versão anonimizada (logo e slogan borrados).
 - `public/favicon.svg`: desenhado à mão; os PNGs saem dele.
+- `public/estudio/01-capa.jpg` a `06-contato.jpg`: geradas no Higgsfield em 13/12/2026 (modelo GPT Image 2.6, 16:9,
+  2k, qualidade alta, 2 créditos cada), com os prompts de `.impeccable/imagens-higgsfield.md`. Cenas inventadas, sem
+  pessoas reais além das mãos da cena 2.
 
 ## Pendente
 

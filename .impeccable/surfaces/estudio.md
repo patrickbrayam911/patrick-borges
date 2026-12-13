@@ -1,7 +1,7 @@
-# Surface brief: "Estúdio de trabalho" (estudio.html)
+# Surface brief: "Estúdio de trabalho" (index.html)
 
-- **Escopo:** página única de vendas, `estudio.html`, terceira versão para comparar com o mapa (`index.html`) e a
-  revista (`revista.html`). Conteúdo, preços, links e restrições vêm de PRODUCT.md e são os mesmos das outras.
+- **Escopo:** página única de vendas, nasceu como `estudio.html` (terceira versão, depois do mapa e da revista) e virou `index.html` em 13/12/2026, quando o mapa e a
+  revista foram apagados. Conteúdo, preços, links e restrições vêm de PRODUCT.md.
 - **Motivo:** o Patrick achou a revista "fraca", gosta de temas escuros e sérios e pediu um site feito com imagens
   geradas no Higgsfield. Escolheu "Estúdio de trabalho" (o espaço dele à noite, sem rostos, sem logotipos), em tela
   cheia e sem vídeo.

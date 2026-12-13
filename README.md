@@ -1,43 +1,44 @@
-# Patrick Borges — coloco o seu negócio no mapa
+# Patrick Borges — seu site sai desta mesa
 
-![Mapa da cidade com o pino de Patrick Borges e o título "Coloco o seu negócio no mapa. E falo direto com você."](public/og-image.png)
+![A mesa de trabalho do Patrick à noite, com dois monitores, um caderno de rascunhos e chuva na janela](public/estudio/web/01-capa-1200.webp)
 
 Site principal de **Patrick Borges**, desenvolvedor em Curitiba que faz sites, aplicativos, sistemas e automação com
 IA para pequenos negócios.
-O conceito: **o site é um mapa da cidade, e o Patrick é um pino**. Na chegada, o mapa aproxima até o pino "p" e o
-cartão dele sobe com o que ele faz e o botão do WhatsApp. Ao rolar, os projetos viram pinos no mapa, os preços aparecem
-numa placa de rua e uma rota leva até a conversa.
+O conceito: **uma visita ao estúdio do Patrick à noite.** Cada seção é um canto da mesma sala, numa foto de tela
+cheia. O texto fica na parte escura de cada cena, onde a luminária não alcança. A ideia é mostrar, sem dizer, que
+quem atende é quem faz.
 
 **Ver online:** a publicar.
 
-> **Três versões em teste.** Este README descreve a primeira, o mapa (`index.html`). As outras duas são a capa de
-> revista (`revista.html`) e o **estúdio escuro** (`estudio.html`), a mais recente: uma visita ao estúdio do Patrick
-> à noite, com 6 fotos geradas no Higgsfield em tela cheia. O estado de cada uma e o próximo passo estão em
-> [CONTINUAR.md](CONTINUAR.md).
-
 ## Destaques
 
-- **Um mapa desenhado por código.** O `tools/gerar-mapa.py` desenha a cidade em SVG: bairros como células de Voronoi,
-  cada um com a malha de ruas no seu ângulo, avenidas nas divisas, rio com pontes, parques, lago e via rápida. É uma
-  ilustração, sem dados de terceiros.
-- **Preço na placa.** Os três pacotes de site são as saídas de uma placa azul de rua; tocar numa saída abre o que vem
-  no pacote e o botão do WhatsApp com a mensagem daquele pacote.
-- **Pinos e cartões juntos.** No mapa de projetos, tocar num pino leva o carrossel ao cartão certo, e rolar o carrossel
-  acende o pino. Botões de anterior/próximo, como os de zoom de um mapa, ajudam quem usa mouse.
-- **Feito para o celular primeiro.** No celular, o cartão do Patrick é uma folha na base da tela, como nos apps de
-  mapa; no computador, ele flutua ao lado do pino.
-- **Honesto.** Mostruários marcados como fictícios, cliente real anonimizada (sem nome, link ou pino) e nenhum
-  depoimento ou número inventado.
-- **Acessível.** Movimento reduzido respeitado (a chegada fica parada), foco visível pelo teclado, link para pular
-  ao conteúdo, contraste AA e textos legíveis no celular.
+- **Seis cenas, uma sala.** As cenas mostram:
+  - a mesa (capa);
+  - as mãos no teclado (serviços);
+  - o monitor com os projetos;
+  - a proposta na mesa (preços);
+  - o celular com a conversa (como funciona);
+  - a sala vista da porta, com a cadeira virada para quem chega (contato).
+
+  As cenas não têm rostos nem logotipos.
+- **A sala acende.** Na chegada, a foto da mesa sai do escuro e o título sobe por uma máscara. Ao rolar, cada cena
+  nova acende do mesmo jeito (scroll-driven animations do CSS, sem biblioteca).
+- **Uma só cor de ação.** Fundo carvão e a luz âmbar da luminária, que só aparece em preços, no botão do WhatsApp e
+  no foco do teclado. Toda a outra cor vem das fotos.
+- **Feito para o celular primeiro.** Cada foto tem o ponto de foco ajustado para o recorte vertical. No celular, os
+  projetos viram um carrossel com botões.
+- **Honesto.** Os mostruários são marcados como fictícios, a cliente real aparece anonimizada (sem nome nem link) e
+  não há depoimento ou número inventado.
+- **Acessível.** Respeita o movimento reduzido (nada se mexe), tem foco visível pelo teclado, link para pular ao
+  conteúdo e contraste AA.
 
 ## Stack
 
 - [Vite](https://vite.dev) com HTML, CSS e JavaScript puros, sem framework
-- Fonte [Overpass](https://fontsource.org/fonts/overpass) (variável), servida pelo próprio site
-- Python para desenhar o mapa · Playwright para as capturas de teste
-- Design conduzido com a skill [impeccable](https://github.com/pbakaus/impeccable): `PRODUCT.md` (o negócio),
-  `DESIGN.md` (o sistema visual) e `.impeccable/` (contrato da direção e revisão final)
+- Fonte [Archivo](https://fontsource.org/fonts/archivo) variável (eixo de largura), servida pelo próprio site
+- Imagens geradas no [Higgsfield](https://higgsfield.ai); Python (Pillow) para as versões WebP
+- Design conduzido com a skill [impeccable](https://github.com/pbakaus/impeccable): `PRODUCT.md` (o negócio) e
+  `.impeccable/` (contrato da direção e prompts das imagens)
 
 ## Rodando localmente
 
@@ -46,48 +47,44 @@ npm install
 npm run dev       # http://127.0.0.1:5173
 npm run build     # gera dist/
 npm run preview   # serve o build
-npm run mapa      # redesenha src/assets/mapa.svg
+python -I tools/gerar-cenas.py public/estudio   # refaz as versões WebP das cenas
 ```
 
 ## Estrutura
 
 ```
-index.html              # versão do mapa
-revista.html            # versão capa de revista
-estudio.html            # versão estúdio escuro
+index.html              # a página inteira
 src/
-├─ main.js              # chegada animada, WhatsApp, pinos e carrossel, rota
-├─ styles.css           # o mundo do mapa (cores, fonte, componentes, responsivo)
-├─ revista.js · revista.css
-├─ estudio.js · estudio.css
-└─ assets/mapa.svg      # o mapa desenhado pelo tools/gerar-mapa.py
+├─ estudio.js           # WhatsApp com mensagem pronta, chegada, topo, carrossel
+└─ estudio.css          # cores, fonte, cenas, componentes, responsivo e movimento
 public/
 ├─ estudio/*.jpg        # as 6 cenas originais do Higgsfield (2688×1520)
-├─ estudio/web/*.webp   # as mesmas cenas em 1200, 1800 e 2688 px (tools/gerar-cenas.py)
+├─ estudio/web/*.webp   # as mesmas cenas em 1200, 1800 e 2688 px
 ├─ projetos/*.webp      # prints dos projetos (960×600)
-├─ og-image.png         # imagem de compartilhamento (origem: tools/og-image.html)
 └─ favicon.svg          # o "p" de pin (+ PNGs de 32 e 180 px)
-tools/                  # gerador do mapa e fonte da imagem de compartilhamento
-PRODUCT.md · DESIGN.md  # o negócio e o sistema visual
+tools/gerar-cenas.py    # gera as versões WebP
+PRODUCT.md              # o negócio
+CONTINUAR.md            # onde o trabalho parou
 ```
 
 ## Origem das imagens
 
-- `src/assets/mapa.svg`: gerado por `tools/gerar-mapa.py` (semente 7).
-- `public/og-image.png`: renderizado a partir de `tools/og-image.html`, com o mapa e a fonte do site.
-- `public/projetos/*.webp`: prints dos próprios mostruários do Patrick, tirados dos READMEs de cada repositório; o do
-  estúdio de pilates é a versão anonimizada (logo e slogan borrados).
+- `public/estudio/01-capa.jpg` a `06-contato.jpg`:
+  - geradas no Higgsfield em 13/12/2026, com o modelo GPT Image 2.6, em 16:9, 2k e qualidade alta, por 2 créditos
+    cada;
+  - os prompts estão em `.impeccable/imagens-higgsfield.md`;
+  - as cenas são inventadas: nenhuma pessoa real aparece, além das mãos da cena 2.
+- `public/projetos/*.webp`:
+  - prints dos próprios mostruários do Patrick, tirados dos READMEs de cada repositório;
+  - o print do estúdio de pilates é a versão anonimizada, com logo e slogan borrados.
 - `public/favicon.svg`: desenhado à mão; os PNGs saem dele.
-- `public/estudio/01-capa.jpg` a `06-contato.jpg`: geradas no Higgsfield em 13/12/2026 (modelo GPT Image 2.6, 16:9,
-  2k, qualidade alta, 2 créditos cada), com os prompts de `.impeccable/imagens-higgsfield.md`. Cenas inventadas, sem
-  pessoas reais além das mãos da cena 2.
 
 ## Pendente
 
-- **Foto do Patrick:** o cartão da chegada e a seção "Quem atende é quem faz" mostram o monograma "PB" até a foto
-  chegar (elementos com `data-foto`).
-- **Endereço final:** `og:image` usa caminho relativo; depois da publicação, trocar pelo endereço completo.
+- **Foto do Patrick:** a seção "Quem atende é quem faz" mostra o monograma "PB" até a foto chegar (elemento com
+  `data-foto`).
+- **Endereço final:** depois da publicação, trocar o `og:image` pelo endereço completo.
 
 ## Créditos
 
-Site de **Patrick Borges**. Fonte Overpass (licença SIL Open Font License).
+Site de **Patrick Borges**. Fonte Archivo (licença SIL Open Font License).

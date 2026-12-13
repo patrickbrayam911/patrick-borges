@@ -6,15 +6,12 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
-    "preview": "vite preview --host 127.0.0.1",
-    "mapa": "python -I tools/gerar-mapa.py src/assets/mapa.svg"
+    "preview": "vite preview --host 127.0.0.1"
   },
   "devDependencies": {
     "vite": "^7.3.8"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
-    "@fontsource-variable/newsreader": "^5.3.1",
-    "@fontsource-variable/overpass": "^5.3.1"
+    "@fontsource-variable/archivo": "^5.3.1"
   }
 }

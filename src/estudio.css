@@ -687,30 +687,16 @@ h1 .linha > span {
 }
 
 .perfil-foto {
-  position: relative;
-  display: grid;
-  place-items: center;
   aspect-ratio: 4 / 5;
   max-width: 440px;
   width: 100%;
   background: var(--carvao-2);
-  border: 1px solid var(--fio);
 }
 
-.perfil-monograma {
-  font-size: clamp(4rem, 8vw, 7rem);
-  font-weight: 500;
-  font-variation-settings: 'wdth' 125;
-  letter-spacing: -0.04em;
-  color: #3a3631;
-}
-
-.perfil-aviso {
-  position: absolute;
-  left: 16px;
-  bottom: 14px;
-  color: var(--papel-2);
-  font-size: 0.8125rem;
+.perfil-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .perfil-texto {

@@ -8,7 +8,7 @@ O conceito: **uma visita ao estúdio do Patrick à noite.** Cada seção é um c
 cheia. O texto fica na parte escura de cada cena, onde a luminária não alcança. A ideia é mostrar, sem dizer, que
 quem atende é quem faz.
 
-**Ver online:** a publicar.
+**Ver online:** https://patrick-borges.vercel.app
 
 ## Destaques
 
@@ -60,9 +60,12 @@ src/
 public/
 ├─ estudio/*.jpg        # as 6 cenas originais do Higgsfield (2688×1520)
 ├─ estudio/web/*.webp   # as mesmas cenas em 1200, 1800 e 2688 px
+├─ patrick/*.webp       # foto do Patrick (880 e 1320 px)
 ├─ projetos/*.webp      # prints dos projetos (960×600)
+├─ og-image.jpg         # imagem de compartilhamento
+├─ robots.txt · sitemap.xml
 └─ favicon.svg          # o "p" de pin (+ PNGs de 32 e 180 px)
-tools/gerar-cenas.py    # gera as versões WebP
+tools/                  # versões WebP das cenas, foto do Patrick, imagem de compartilhamento
 PRODUCT.md              # o negócio
 CONTINUAR.md            # onde o trabalho parou
 ```
@@ -77,13 +80,13 @@ CONTINUAR.md            # onde o trabalho parou
 - `public/projetos/*.webp`:
   - prints dos próprios mostruários do Patrick, tirados dos READMEs de cada repositório;
   - o print do estúdio de pilates é a versão anonimizada, com logo e slogan borrados.
+- `public/patrick/`:
+  - foto do Patrick, enviada por ele;
+  - o fundo foi tirado no próprio computador com `tools/preparar-foto.py` (rembg);
+  - ele foi posto sobre o carvão do site, e só a cor foi ajustada;
+  - a foto original não fica no projeto.
+- `public/og-image.jpg`: imagem de compartilhamento (1200×630), renderizada a partir de `tools/og-image.html`.
 - `public/favicon.svg`: desenhado à mão; os PNGs saem dele.
-
-## Pendente
-
-- **Foto do Patrick:** a seção "Quem atende é quem faz" mostra o monograma "PB" até a foto chegar (elemento com
-  `data-foto`).
-- **Endereço final:** depois da publicação, trocar o `og:image` pelo endereço completo.
 
 ## Créditos
 

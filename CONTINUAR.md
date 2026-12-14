@@ -1,53 +1,88 @@
-# Onde paramos (13/12/2026)
+# Onde paramos (14/12/2026)
 
-Este documento serve para retomar o site principal novo do Patrick em outra sessão.
+Este documento serve para retomar o site principal do Patrick em outra sessão.
 
 ## Situação
 
-O **estúdio escuro** é a página principal (`index.html`). É uma visita ao estúdio do Patrick à noite, com 6 fotos em
-tela cheia. As duas versões anteriores foram apagadas em 13/12, a pedido do Patrick:
+- Este repositório (`patrick-borges`) é o do site que está no ar em https://patrick-borges.vercel.app.
+- No `main` local está o **estúdio escuro**, 11 commits à frente do GitHub e **ainda não enviado**.
+- Enviar o `main` publica na hora pela Vercel. Só enviar com o OK do Patrick.
+- No ar continua o site antigo em React, que está no histórico do git a partir do commit `bef6b73`.
 
-- o mapa da cidade ("parece que seria para trânsito");
-- a capa de revista ("fraco").
+## O que o Patrick achou do estúdio escuro
 
-As duas continuam no histórico do git, nos commits `825c37a` (mapa) e `9512f6c` (revista), se algum dia precisar.
+- **Gostou só de três coisas:**
+  - a fonte Archivo;
+  - as cores: fundo carvão e luz âmbar;
+  - a foto chuvosa da capa (`public/estudio/01-capa.jpg`).
+- **O resto:** "está faltando coisas para se tornar interessante" e "está com cara de advocacia cibernética".
+- **A tentativa com React Bits foi reprovada:**
+  - era a capa com raios de luz e o título se digitando, mais os serviços em cartões iluminados;
+  - ele disse "tem muita informação, a página tem que ser direta com o usuário";
+  - foi descartada em 14/12 e o ramo foi apagado.
 
-O Patrick ainda vai dar a opinião sobre o estúdio escuro.
+## Próxima rodada: refazer com a skill impeccable
 
-## O que está pronto
+O que a página precisa ter:
 
-- **As 6 cenas:**
-  - geradas no Higgsfield com 12 créditos e conferidas: não têm rostos nem logotipos;
-  - os originais ficam em `public/estudio/` e as versões web em `public/estudio/web/`;
-  - os prompts estão em `.impeccable/imagens-higgsfield.md`, e a origem das imagens está no README;
-  - restam 14 créditos no Higgsfield, e refazer uma cena custa 2.
-- **A página:** `index.html`, `src/estudio.css` e `src/estudio.js`.
-  - Seções: a mesa (capa), serviços, projetos, preços, como funciona, quem atende, dúvidas e contato.
-  - Cores: fundo carvão #0E0D0C, texto #EDE6DC e um só acento, a luz da luminária (#F2A65A).
-  - Fonte: Archivo larga nos títulos.
-  - Movimento: a sala "acende" na chegada e cada cena acende ao rolar; com movimento reduzido, nada se move.
-- **Contrato da direção:** `.impeccable/surfaces/estudio.md`.
-- **Conferência:** capturas no computador (1440×900) e no celular (390×844), sem texto cortado nem ilegível.
+- **Ser direta:** pouca informação por tela, uma ideia por seção e o WhatsApp sempre fácil de achar.
+- **Manter** a fonte Archivo, as cores e a foto chuvosa.
+- **Evitar a cara de escritório de advocacia:**
+  - preto com dourado solene;
+  - fotos escuras de mesa, papel e caneta;
+  - títulos largos e pesados.
+- **Evitar excesso:** de texto, de etiquetas e de efeitos.
+- **Referências que ele mandou:**
+  - https://agenciadeia.tech/: a que mais se parece com o que ele quer. Fundo preto puro, frases curtas, cartões simples e um preço claro.
+  - https://ia-automacao.com/locais/curitiba/: a ideia de ter uma página só para Curitiba, para o Google.
+  - https://intelecta.digital/: as seções "Para quem é" e as perguntas frequentes. O visual cinza não serve.
+- **React Bits** (https://github.com/DavidHDev/react-bits): pode ser usado com moderação, um efeito onde fizer sentido.
+  - É feito para React; o site hoje é HTML puro.
+  - A licença é MIT com Commons Clause: o aviso de copyright vai junto com o código copiado.
+- **Como trabalhar:**
+  - rodar a skill impeccable (`context` e depois `new-work`);
+  - mostrar a direção antes de construir;
+  - o Patrick aprova cada passo antes do seguinte.
+
+## O que pode ser reaproveitado
+
+- **Imagens:**
+  - `public/estudio/`: as cenas. A `06-contato.jpg` é Curitiba à noite, foto do Pexels creditada no README.
+  - `public/patrick/`: a foto dele, com o fundo já tirado.
+  - `public/projetos/`: os prints dos mostruários. O de pilates está anonimizado.
+- **Conteúdo** (`index.html`):
+  - os serviços;
+  - os preços: Essencial, Profissional e Premium 3D;
+  - os passos e as dúvidas;
+  - os links do WhatsApp com mensagem pronta (`data-wa`).
+- **Itens para Google e compartilhamento:**
+  - o endereço canônico;
+  - a `og-image.jpg`;
+  - o `robots.txt` e o `sitemap.xml`;
+  - o ícone preto e dourado.
+- **`tools/`:**
+  - `captura.mjs` fotografa a página rolando de verdade;
+  - `auditoria.mjs` confere erros, links, WhatsApp e acessibilidade;
+  - `gerar-cenas.py` gera os WebP;
+  - `preparar-foto.py` tira o fundo da foto;
+  - `og-image.html` gera a imagem de compartilhamento.
 
 ## Para ver
 
 ```bash
 npm install          # node_modules foi apagado para não pesar no OneDrive
 npm run dev          # abre em http://127.0.0.1:5173
+node tools/captura.mjs http://127.0.0.1:5173/ <pasta> 1440 900 desk '#inicio@0'
+node tools/auditoria.mjs http://127.0.0.1:5173/ 390 844
 ```
 
-## Próximos passos
+## Limpeza feita em 14/12
 
-1. **Ouvir a opinião do Patrick sobre o estúdio escuro** e ajustar o que ele pedir.
-2. **Revisão final da skill impeccable** (ainda não foi feita).
-3. **Escrever o `DESIGN.md` do estúdio.** O do mapa foi apagado junto com o mapa.
-4. **Foto do Patrick:** a seção "Quem atende" mostra "PB" até a foto chegar (elemento com `data-foto`).
-5. **Publicar:**
-   - decidir o nome do repositório e onde hospedar (Vercel ou GitHub Pages);
-   - os caminhos de arquivos começam na raiz;
-   - depois de publicar, trocar o `og:image` pelo endereço completo.
-6. **Imagem de compartilhamento:** hoje é a foto da capa, sem texto. Dá para fazer uma com o nome e o título.
+- **Pasta `patrick-borges-site`:** apagada. Todo o histórico dela está aqui, no merge `fa4a2e9`. Se a pasta vazia
+  ainda aparecer, pode apagar.
+- **Apagados:** o `node_modules`, o `dist`, as capturas de teste e o ramo `react-bits`.
 
-## O site antigo
+## Fora do site
 
-O `patrick-borges`, na Vercel, continua no ar e não foi mexido.
+- **Higgsfield:** a foto de referência do Patrick ficou na conta dele (mídia `1d52f452…`) e pode ser apagada lá.
+  Restam 10 créditos.

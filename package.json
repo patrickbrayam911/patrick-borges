@@ -1,0 +1,17 @@
+{
+  "name": "patrick-borges-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1"
+  },
+  "devDependencies": {
+    "vite": "^7.3.8"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1"
+  }
+}

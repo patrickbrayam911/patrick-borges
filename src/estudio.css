@@ -792,19 +792,30 @@ h1 .linha > span {
   padding: 140px var(--margem) clamp(56px, 10vh, 112px);
 }
 
+.cena-fim {
+  justify-content: flex-end;
+}
+
 .cena-fim .cena-foto::after {
   background:
     linear-gradient(to bottom, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0) 22%),
-    linear-gradient(to top, rgb(14 13 12 / 0.95) 0%, rgb(14 13 12 / 0.7) 30%, rgb(14 13 12 / 0) 60%),
-    linear-gradient(to right, rgb(14 13 12 / 0.65) 0%, rgb(14 13 12 / 0) 50%);
+    linear-gradient(to top, rgb(14 13 12 / 0.9) 0%, rgb(14 13 12 / 0) 40%),
+    linear-gradient(to left, rgb(14 13 12 / 0.92) 0%, rgb(14 13 12 / 0.75) 26%, rgb(14 13 12 / 0) 48%);
 }
 
 .fim-texto {
-  max-width: 40rem;
+  max-width: 30rem;
 }
 
 .fim-texto h2 {
-  font-size: clamp(2.5rem, 1.4rem + 5vw, 5rem);
+  font-size: clamp(2.5rem, 1.4rem + 3vw, 3.75rem);
+}
+
+/* No computador a foto encosta na esquerda, para o Patrick não ficar atrás do texto. */
+@media (min-width: 861px) {
+  .cena-fim .cena-foto img {
+    object-position: 100% 45%;
+  }
 }
 
 .fim-texto > p:not(.fim-alt) {
@@ -900,9 +911,22 @@ h1 .linha > span {
     background: linear-gradient(to top, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0.86) 42%, rgb(14 13 12 / 0.35) 75%, rgb(14 13 12 / 0.7) 100%);
   }
 
+  /* No celular a cena final também vira faixa: você na cadeira em cima, o convite logo abaixo. */
   .cena-fim {
-    min-height: 76svh;
-    padding-top: 96px;
+    display: block;
+    min-height: 0;
+    padding: 0 0 56px;
+  }
+
+  .cena-fim .cena-foto {
+    position: relative;
+    height: 50svh;
+  }
+
+  .fim-texto {
+    position: relative;
+    margin-top: -6svh;
+    padding: 0 var(--margem);
   }
 
   .projeto-destaque {
@@ -1036,7 +1060,7 @@ h1 .linha > span {
   }
 
   .cena-fim .cena-foto::after {
-    background: linear-gradient(to top, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0.85) 45%, rgb(14 13 12 / 0) 75%, rgb(14 13 12 / 0.6) 100%);
+    background: linear-gradient(to bottom, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0) 16%, rgb(14 13 12 / 0) 70%, rgb(14 13 12 / 1) 100%);
   }
 }
 

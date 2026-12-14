@@ -863,18 +863,46 @@ h1 .linha > span {
       linear-gradient(to top, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0.88) 42%, rgb(14 13 12 / 0.2) 72%, rgb(14 13 12 / 0.55) 100%);
   }
 
+  /* No celular a cena não fica presa: vira uma faixa de foto curta, e o texto começa logo abaixo. */
+  .cena-presa {
+    display: block;
+  }
+
+  .cena-presa .cena-foto {
+    position: relative;
+    height: 46svh;
+  }
+
   .cena-presa .cena-texto {
+    position: relative;
     width: 100%;
-    padding-top: 72svh;
+    margin-top: -12svh;
+    padding-top: 0;
   }
 
   .cena-direita .cena-foto::after,
   .cena-esquerda .cena-foto::after {
-    background: linear-gradient(to bottom, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0) 14%, rgb(14 13 12 / 0) 50%, rgb(14 13 12 / 0.92) 78%, rgb(14 13 12 / 0.96) 100%);
+    background: linear-gradient(to bottom, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0) 18%, rgb(14 13 12 / 0) 52%, rgb(14 13 12 / 0.9) 80%, rgb(14 13 12 / 1) 100%);
   }
 
   .cena-faixa {
-    min-height: 82svh;
+    min-height: 52svh;
+    padding-top: 96px;
+    padding-bottom: 28px;
+  }
+
+  .faixa-texto p {
+    margin-top: 14px;
+    font-size: 1.0625rem;
+  }
+
+  .cena-faixa .cena-foto::after {
+    background: linear-gradient(to top, rgb(14 13 12 / 1) 0%, rgb(14 13 12 / 0.86) 42%, rgb(14 13 12 / 0.35) 75%, rgb(14 13 12 / 0.7) 100%);
+  }
+
+  .cena-fim {
+    min-height: 76svh;
+    padding-top: 96px;
   }
 
   .projeto-destaque {
@@ -952,7 +980,31 @@ h1 .linha > span {
   .pacote,
   .pacote:first-child,
   .pacote:last-child {
-    padding: 36px 0;
+    padding: 28px 0;
+  }
+
+  .pacote-valor {
+    margin: 16px 0 14px;
+  }
+
+  .pacote ul {
+    gap: 6px;
+    margin-bottom: 18px;
+    font-size: 0.9688rem;
+  }
+
+  .pacote-manut {
+    padding-bottom: 14px;
+  }
+
+  .servicos li,
+  .passos li {
+    padding: 18px 0;
+  }
+
+  .servicos,
+  .passos {
+    margin-top: 32px;
   }
 
   .pacote + .pacote {

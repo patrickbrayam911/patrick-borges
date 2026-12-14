@@ -12,15 +12,15 @@ quem atende é quem faz.
 
 ## Destaques
 
-- **Seis cenas, uma sala.** As cenas mostram:
+- **Cinco cenas no estúdio e a cidade lá fora.** As cenas mostram:
   - a mesa (capa);
   - as mãos no teclado (serviços);
   - o monitor com os projetos;
   - a proposta na mesa (preços);
   - o celular com a conversa (como funciona);
-  - a sala vista da porta, com a cadeira virada para quem chega (contato).
+  - Curitiba à noite, vista do alto (contato).
 
-  As cenas não têm rostos nem logotipos.
+  As cenas do estúdio não têm rostos nem logotipos.
 - **A sala acende.** Na chegada, a foto da mesa sai do escuro e o título sobe por uma máscara. Ao rolar, cada cena
   nova acende do mesmo jeito (scroll-driven animations do CSS, sem biblioteca).
 - **Uma só cor de ação.** Fundo carvão e a luz âmbar da luminária, que só aparece em preços, no botão do WhatsApp e
@@ -58,7 +58,7 @@ src/
 ├─ estudio.js           # WhatsApp com mensagem pronta, chegada, topo, carrossel
 └─ estudio.css          # cores, fonte, cenas, componentes, responsivo e movimento
 public/
-├─ estudio/*.jpg        # as 6 cenas originais do Higgsfield (2688×1520)
+├─ estudio/*.jpg        # as 5 cenas do Higgsfield e a foto de Curitiba (2688×1520)
 ├─ estudio/web/*.webp   # as mesmas cenas em 1200, 1800 e 2688 px
 ├─ patrick/*.webp       # foto do Patrick (880 e 1320 px)
 ├─ projetos/*.webp      # prints dos projetos (960×600)
@@ -72,14 +72,16 @@ CONTINUAR.md            # onde o trabalho parou
 
 ## Origem das imagens
 
-- `public/estudio/01-capa.jpg` a `06-contato.jpg`:
+- `public/estudio/01-capa.jpg` a `05-*.jpg`:
   - geradas no Higgsfield em 13/12/2026, com o modelo GPT Image 2.6, em 16:9, 2k e qualidade alta, por 2 créditos
     cada;
   - os prompts estão em `.impeccable/imagens-higgsfield.md`;
   - as cenas são inventadas: nenhuma pessoa real aparece, além das mãos da cena 2;
-  - a cena 6 foi refeita em 14/12/2026: a sala vista da porta, agora com o Patrick sentado na cadeira;
-    - foi gerada com o GPT Image 2.6, usando como referência a cena original e a foto dele, enviada por ele;
-    - custou 4 créditos, com 2 versões, e a escolhida foi a primeira.
+- `public/estudio/06-contato.jpg`:
+  - foto real de Curitiba à noite, de [legendeddieoficial no Pexels](https://www.pexels.com/photo/aerial-photography-of-cityscape-at-nighttime-4608883/),
+    sob a [licença do Pexels](https://www.pexels.com/license/) (uso comercial livre, crédito opcional);
+  - cortada em 16:9, escurecida e com o roxo do céu tirado, para combinar com o carvão do site;
+  - substituiu em 14/12/2026 a cena gerada da sala vista da porta, que continua no histórico do git.
 - `public/projetos/*.webp`:
   - prints dos próprios mostruários do Patrick, tirados dos READMEs de cada repositório;
   - o print do estúdio de pilates é a versão anonimizada, com logo e slogan borrados.

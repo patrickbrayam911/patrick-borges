@@ -33,8 +33,8 @@
 - **Final:** "Próxima missão: o seu negócio.", com o mascote flutuando ao lado.
 - **Ícone da aba:** símbolo do ASTRO (planeta com anel e lua âmbar).
 - **Imagens antigas removidas do `public/`:** as cenas do estúdio e os prints antigos, inclusive o do pilates. Continuam no histórico do git.
+- **Imagem de compartilhamento (og-image):** refeita com o céu, a marca ASTRO, o título e o mascote acenando. A fonte é `tools/og-image.html`, e as meta tags usam `og-image.jpg?v=2` para furar o cache das redes.
 - **Pendências:**
-  - refazer a og-image com o céu e a marca ASTRO, porque a atual ainda é a antiga;
   - escrever o DESIGN.md;
   - o Patrick revisar os textos novos.
 
@@ -84,7 +84,6 @@
   - as descrições dos agentes.
 - **Pendências:**
   - o Patrick aprovar tudo isso;
-  - a og-image ainda é a antiga, e falta refazer com o céu e a marca ASTRO;
   - DESIGN.md;
   - **push só com o OK do Patrick**, porque o `main` publica na Vercel na hora.
 - **Não entram no git:** os vídeos originais `gemini_generated_video_bc64ea4c.mp4`, `video1.mp4` e `video2.mp4`, que ficam só na pasta.

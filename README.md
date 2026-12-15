@@ -1,44 +1,67 @@
-# Patrick Borges — seu site sai desta mesa
+# ASTRO — do primeiro contato ao lançamento
 
-![A mesa de trabalho do Patrick à noite, com dois monitores, um caderno de rascunhos e chuva na janela](public/estudio/web/01-capa-1200.webp)
+![Primeira tela do ASTRO: céu estrelado com a Via Láctea, o título "Do primeiro contato ao lançamento, comigo." e o botão do WhatsApp](docs/screenshots/capa.webp)
 
-Site principal de **Patrick Borges**, desenvolvedor em Curitiba que faz sites, aplicativos, sistemas e automação com
-IA para pequenos negócios.
-O conceito: **uma visita ao estúdio do Patrick à noite.** Cada seção é um canto da mesma sala, numa foto de tela
-cheia. O texto fica na parte escura de cada cena, onde a luminária não alcança. A ideia é mostrar, sem dizer, que
-quem atende é quem faz.
+**ASTRO** é a marca de **Patrick Borges**, que desenha e programa sites, aplicativos, sistemas e agentes de IA
+para pequenos negócios de todo o Brasil.
+
+O conceito do site é uma **missão espacial**. O visitante entra num céu noturno em vídeo, vê os projetos girando em
+órbita, conhece a tripulação de agentes de IA e acompanha a contagem regressiva até o lançamento do próprio site.
+Quem responde no WhatsApp é o próprio Patrick.
 
 **Ver online:** https://patrick-borges.vercel.app
 
+| Projetos em órbita | Preços |
+| --- | --- |
+| ![Os projetos girando numa órbita em volta do título "Projetos no ar."](docs/screenshots/projetos.webp) | ![Tabela de preços com os pacotes Essencial, Profissional e Premium 3D](docs/screenshots/precos.webp) |
+| **A tripulação** | **Contagem regressiva** |
+| ![Os agentes ÓRBITA, PULSAR e SONDA em cards, com o mascote flutuando](docs/screenshots/tripulacao.webp) | ![A contagem em T−1, com o passo "Desenho e programo" e o mascote ao lado](docs/screenshots/como-funciona.webp) |
+
+<p align="center">
+  <img src="docs/screenshots/celular.webp" alt="A primeira tela no celular" width="300" />
+  <img src="docs/screenshots/final.webp" alt="Seção final: Próxima missão: o seu negócio." width="520" />
+</p>
+
 ## Destaques
 
-- **Cinco cenas no estúdio e a cidade lá fora.** As cenas mostram:
-  - a mesa (capa);
-  - as mãos no teclado (serviços);
-  - o monitor com os projetos;
-  - a proposta na mesa (preços);
-  - o celular com a conversa (como funciona);
-  - Curitiba à noite, vista do alto (contato).
-
-  As cenas do estúdio não têm rostos nem logotipos.
-- **A sala acende.** Na chegada, a foto da mesa sai do escuro e o título sobe por uma máscara. Ao rolar, cada cena
-  nova acende do mesmo jeito (scroll-driven animations do CSS, sem biblioteca).
-- **Uma só cor de ação.** Fundo carvão e a luz âmbar da luminária, que só aparece em preços, no botão do WhatsApp e
-  no foco do teclado. Toda a outra cor vem das fotos.
-- **Feito para o celular primeiro.** Cada foto tem o ponto de foco ajustado para o recorte vertical. No celular, os
-  projetos viram um carrossel com botões.
-- **Honesto.** Os mostruários são marcados como fictícios, a cliente real aparece anonimizada (sem nome nem link) e
-  não há depoimento ou número inventado.
-- **Acessível.** Respeita o movimento reduzido (nada se mexe), tem foco visível pelo teclado, link para pular ao
-  conteúdo e contraste AA.
+- **Céu em vídeo do começo ao fim.** O fundo é um céu noturno em vídeo, preso atrás da página. Ele sai do escuro na
+  chegada, roda a 60% da velocidade e escurece por baixo das seções para o texto continuar legível. Um botão permite
+  pausar o vídeo.
+- **Projetos em órbita.** Os 8 projetos giram numa elipse em volta do título e dá para arrastar a órbita.
+  - Passar o mouse num projeto da lista traz a imagem dele para a frente.
+  - A lista acende o projeto que está na frente da órbita.
+- **A tripulação.** Os três agentes de IA (ÓRBITA no atendimento, PULSAR na agenda, SONDA nos relatórios) e o mascote
+  são personagens 3D animados em vídeo com fundo transparente.
+  - Os vídeos só carregam quando a seção chega perto da tela.
+  - No Safari e no iPhone, que não mostram esse tipo de vídeo, aparecem as imagens paradas.
+- **Contagem regressiva.** "Como funciona" fica presa na tela e a rolagem conduz a contagem de T−3 a T−0, um passo
+  por número. No zero, o astronauta decola.
+- **Uma cor de ação.** Tudo é noite, e o âmbar (a estrela cadente) só aparece nos preços, no botão do WhatsApp, no
+  foco do teclado e nos destaques.
+- **WhatsApp com mensagem pronta.** Os botões abrem a conversa já com o assunto escrito: o pacote escolhido, um
+  orçamento de app ou sistema, ou um agente de IA.
+- **Acessível e leve.**
+  - Com movimento reduzido, nada se mexe: a contagem vira uma lista e a órbita fica parada.
+  - Sem JavaScript, a órbita vira uma grade.
+  - Foco visível, link para pular ao conteúdo e textos alternativos em todas as imagens.
+  - Sem framework: o JavaScript da página tem menos de 10 kB comprimido.
+- **Honesto.** Os projetos são mostruários do próprio Patrick, e não há depoimento nem número inventado.
 
 ## Stack
 
-- [Vite](https://vite.dev) com HTML, CSS e JavaScript puros, sem framework
-- Fonte [Archivo](https://fontsource.org/fonts/archivo) variável (eixo de largura), servida pelo próprio site
-- Imagens geradas no [Higgsfield](https://higgsfield.ai); Python (Pillow) para as versões WebP
-- Design conduzido com a skill [impeccable](https://github.com/pbakaus/impeccable): `PRODUCT.md` (o negócio) e
-  `.impeccable/` (contrato da direção e prompts das imagens)
+- [Vite](https://vite.dev) com HTML, CSS e JavaScript puros, sem framework.
+- **Fontes:**
+  - [Archivo](https://fontsource.org/fonts/archivo) variável, com o eixo de largura usado em 125% nos títulos;
+  - [IBM Plex Mono](https://fontsource.org/fonts/ibm-plex-mono) nas legendas e nos dados.
+- Efeitos do [React Bits](https://reactbits.dev) portados para JavaScript puro: Star Border, Animated Content e
+  Orbit Images.
+- **Personagens:**
+  - imagens e vídeos gerados no Gemini e no Leonardo AI;
+  - o fundo foi recortado em Python (Pillow, NumPy, SciPy);
+  - os vídeos foram convertidos com o ffmpeg para WebM VP9 com transparência.
+- Design conduzido com a skill [impeccable](https://github.com/pbakaus/impeccable). O negócio está descrito em
+  `PRODUCT.md`, e a direção e os prompts ficam em `.impeccable/`.
+- Publicado na [Vercel](https://vercel.com): cada envio para o `main` vai ao ar sozinho.
 
 ## Rodando localmente
 
@@ -47,52 +70,59 @@ npm install
 npm run dev       # http://127.0.0.1:5173
 npm run build     # gera dist/
 npm run preview   # serve o build
-python -I tools/gerar-cenas.py public/estudio   # refaz as versões WebP das cenas
+
+# auditoria (erros, alt, âncoras) e capturas, com o Chrome sem janela
+node tools/auditoria.mjs http://127.0.0.1:5173/ 1440 900
+node tools/captura.mjs http://127.0.0.1:5173/ <pasta> 1440 900 print '#projetos' '#contato'
 ```
 
 ## Estrutura
 
 ```
-index.html              # a página inteira
+index.html                  # a página inteira
 src/
-├─ estudio.js           # WhatsApp com mensagem pronta, chegada, topo, carrossel
-└─ estudio.css          # cores, fonte, cenas, componentes, responsivo e movimento
+├─ site.js                  # céu, WhatsApp com mensagem pronta, órbita, contagem e personagens animados
+├─ site.css                 # cores, fontes, seções, responsivo e movimento
+└─ efeitos/
+   ├─ orbita-imagens.js     # a galeria em órbita (Orbit Images)
+   ├─ star-border.js        # o brilho que percorre a borda do botão principal
+   └─ surgir.js             # os textos que sobem ao rolar
 public/
-├─ estudio/*.jpg        # as 5 cenas do Higgsfield e a foto de Curitiba (2688×1520)
-├─ estudio/web/*.webp   # as mesmas cenas em 1200, 1800 e 2688 px
-├─ patrick/*.webp       # foto do Patrick (880 e 1320 px)
-├─ projetos/*.webp      # prints dos projetos (960×600)
-├─ og-image.jpg         # imagem de compartilhamento
-├─ robots.txt · sitemap.xml
-└─ favicon.svg          # o "p" de pin (+ PNGs de 32 e 180 px)
-tools/                  # versões WebP das cenas, foto do Patrick, imagem de compartilhamento
-PRODUCT.md              # o negócio
-CONTINUAR.md            # onde o trabalho parou
+├─ ceu/                     # o vídeo do céu (mp4 e webm, 1280×720) e o pôster
+├─ agentes/                 # ÓRBITA, PULSAR, SONDA e o mascote: webp parado + webm animado
+├─ projetos/orbita/*.webp   # uma imagem de cada projeto (640×400)
+├─ og-image.jpg             # imagem de compartilhamento (1200×630)
+├─ favicon.svg              # o símbolo do ASTRO (+ PNGs de 32 e 180 px)
+└─ robots.txt · sitemap.xml
+tools/
+├─ auditoria.mjs            # confere erros, imagens sem alt e âncoras quebradas
+├─ captura.mjs              # tira prints das seções rolando a página de verdade
+└─ og-image.html            # a fonte da imagem de compartilhamento
+docs/screenshots/           # os prints deste README
+LICENSES/react-bits.md      # a licença e os créditos dos efeitos
+PRODUCT.md                  # o negócio
+CONTINUAR.md                # onde o trabalho parou
 ```
 
 ## Origem das imagens
 
-- `public/estudio/01-capa.jpg` a `05-*.jpg`:
-  - geradas no Higgsfield em 13/12/2026, com o modelo GPT Image 2.6, em 16:9, 2k e qualidade alta, por 2 créditos
-    cada;
-  - os prompts estão em `.impeccable/imagens-higgsfield.md`;
-  - as cenas são inventadas: nenhuma pessoa real aparece, além das mãos da cena 2;
-- `public/estudio/06-contato.jpg`:
-  - foto real de Curitiba à noite, de [legendeddieoficial no Pexels](https://www.pexels.com/photo/aerial-photography-of-cityscape-at-nighttime-4608883/),
-    sob a [licença do Pexels](https://www.pexels.com/license/) (uso comercial livre, crédito opcional);
-  - cortada em 16:9, escurecida e com o roxo do céu tirado, para combinar com o carvão do site;
-  - substituiu em 14/12/2026 a cena gerada da sala vista da porta, que continua no histórico do git.
-- `public/projetos/*.webp`:
-  - prints dos próprios mostruários do Patrick, tirados dos READMEs de cada repositório;
-  - o print do estúdio de pilates é a versão anonimizada, com logo e slogan borrados.
-- `public/patrick/`:
-  - foto do Patrick, enviada por ele;
-  - o fundo foi tirado no próprio computador com `tools/preparar-foto.py` (rembg);
-  - ele foi posto sobre o carvão do site, e só a cor foi ajustada;
-  - a foto original não fica no projeto.
-- `public/og-image.jpg`: imagem de compartilhamento (1200×630), renderizada a partir de `tools/og-image.html`.
-- `public/favicon.svg`: desenhado à mão; os PNGs saem dele.
+- **`public/ceu/`:**
+  - vídeo do céu noturno gerado pelo Patrick no Gemini;
+  - o loop é emendado com uma transição suave de 1 s;
+  - o vídeo original não fica no repositório.
+- **`public/agentes/`:**
+  - personagens gerados pelo Patrick no Gemini e no Leonardo AI, a partir dos prompts de
+    `.impeccable/prompts-agentes.md` e `.impeccable/prompts-animacao.md`;
+  - recortados do fundo e convertidos aqui;
+  - os arquivos originais não ficam no repositório.
+- **`public/projetos/orbita/`:** prints dos próprios projetos do Patrick, cada um publicado no seu repositório.
+- **`public/og-image.jpg`:** renderizada a partir de `tools/og-image.html`.
+- **`public/favicon.svg`:** desenhado à mão; os PNGs saem dele.
 
 ## Créditos
 
-Site de **Patrick Borges**. Fonte Archivo (licença SIL Open Font License).
+Site e marca **ASTRO**, de **Patrick Borges**.
+
+- Efeitos adaptados do [React Bits](https://github.com/DavidHDev/react-bits), de David Haz, sob a licença MIT +
+  Commons Clause. A Orbit Images é de Dominik Koch. Os detalhes estão em `LICENSES/react-bits.md`.
+- As fontes Archivo e IBM Plex Mono usam a SIL Open Font License.

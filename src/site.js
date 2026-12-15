@@ -180,19 +180,73 @@ if (orbita) {
 }
 
 // ---------------------------------------------------------------------------
-// Bonecos animados: o vídeo (WebM com transparência) entra no lugar da imagem.
-// Safari e iPhone não mostram a transparência desse formato: lá fica a imagem.
+// Bonecos animados: um vídeo com transparência entra no lugar da imagem.
+// - Chrome, Edge, Android: WebM VP9 com canal alfa, direto num <video>.
+// - iPhone, Safari, Firefox (não mostram o alfa do WebM): MP4 "empilhado", com
+//   a cor em cima e a máscara embaixo; um <canvas> WebGL junta as duas metades.
+// - Sem vídeo, sem WebGL, com movimento reduzido ou no modo de economia do
+//   iPhone (o play é recusado): fica a imagem parada.
 // O vídeo carrega um pouco antes de aparecer, troca de lugar ainda fora da tela
 // e só toca enquanto está visível.
 // ---------------------------------------------------------------------------
-const ua = navigator.userAgent;
-const semAlfa = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
 const testeVideo = document.createElement('video');
-if (!semMovimento && !semAlfa && testeVideo.canPlayType('video/webm; codecs="vp9"')) {
+const usaWebm = /(Chrome|Chromium)\//.test(navigator.userAgent) && testeVideo.canPlayType('video/webm; codecs="vp9"') !== '';
+const usaEmpilhado = !usaWebm && testeVideo.canPlayType('video/mp4') !== '' && (() => {
+  try { return !!document.createElement('canvas').getContext('webgl'); } catch { return false; }
+})();
+
+// Desenha o MP4 empilhado num canvas: cor da metade de cima, alfa da de baixo.
+function canvasEmpilhado(video) {
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false });
+  if (!gl) return null;
+  const shader = (tipo, fonte) => { const s = gl.createShader(tipo); gl.shaderSource(s, fonte); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER,
+    'attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x + 1.0, 1.0 - p.y) * 0.5; gl_Position = vec4(p, 0.0, 1.0); }'));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER,
+    'precision mediump float; uniform sampler2D t; varying vec2 uv;' +
+    'void main(){ vec3 c = texture2D(t, vec2(uv.x, uv.y * 0.5)).rgb;' +
+    ' float a = texture2D(t, vec2(uv.x, 0.5 + uv.y * 0.5)).r; gl_FragColor = vec4(c * a, a); }'));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return null;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const p = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(p);
+  gl.vertexAttribPointer(p, 2, gl.FLOAT, false, 0, 0);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  for (const [k, v] of [[gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE],
+    [gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
+
+  const desenhar = () => {
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, video);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  };
+  const medir = () => {
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight / 2;
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  };
+  // A cada quadro novo do vídeo (ou a cada quadro da tela, onde não houver o aviso de quadro).
+  if ('requestVideoFrameCallback' in video) {
+    const aCada = () => { desenhar(); video.requestVideoFrameCallback(aCada); };
+    video.requestVideoFrameCallback(aCada);
+  } else {
+    const aCada = () => { if (video.paused) return; desenhar(); requestAnimationFrame(aCada); };
+    video.addEventListener('play', () => requestAnimationFrame(aCada));
+  }
+  return { canvas, medir, desenhar };
+}
+
+if (!semMovimento && (usaWebm || usaEmpilhado)) {
+  const videoDe = new WeakMap();
   const tocar = new IntersectionObserver((entradas) => {
     for (const e of entradas) {
-      if (e.isIntersecting) e.target.play().catch(() => {});
-      else e.target.pause();
+      const video = videoDe.get(e.target);
+      if (e.isIntersecting) video.play().catch(() => {});
+      else video.pause();
     }
   }, { threshold: 0.1 });
   const preparar = new IntersectionObserver((entradas) => {
@@ -201,19 +255,28 @@ if (!semMovimento && !semAlfa && testeVideo.canPlayType('video/webm; codecs="vp9
       preparar.unobserve(e.target);
       const img = e.target;
       const video = document.createElement('video');
-      video.className = `${img.className} anima-video`;
       video.muted = true;
       video.loop = true;
       video.playsInline = true;
-      video.setAttribute('aria-hidden', 'true');
+      video.setAttribute('muted', '');
+      video.setAttribute('playsinline', '');
       video.setAttribute('disablepictureinpicture', '');
       video.preload = 'auto';
-      video.src = img.dataset.anima;
+      const pintor = usaEmpilhado ? canvasEmpilhado(video) : null;
+      if (usaEmpilhado && !pintor) continue;
+      const el = pintor ? pintor.canvas : video;
+      el.className = `${img.className} anima-video`;
+      el.setAttribute('aria-hidden', 'true');
+      videoDe.set(el, video);
       video.addEventListener('loadeddata', () => {
-        img.replaceWith(video);
-        tocar.observe(video);
+        if (pintor) { pintor.medir(); pintor.desenhar(); }
+        img.replaceWith(el);
+        tocar.observe(el);
       }, { once: true });
+      video.src = usaEmpilhado ? img.dataset.anima.replace(/\.webm$/, '.mp4') : img.dataset.anima;
       video.load();
+      // O iPhone só carrega vídeo depois do play; quem não estiver na tela pausa ao trocar de lugar.
+      video.play().catch(() => {});
     }
   }, { rootMargin: '100% 0px' });
   document.querySelectorAll('img[data-anima]').forEach((img) => preparar.observe(img));

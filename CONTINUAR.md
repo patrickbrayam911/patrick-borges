@@ -23,7 +23,7 @@
   - Os prints do ARAGON usam só dados de demonstração.
 - **Tripulação:** os bonecos 3D foram gerados pelo Patrick no Gemini/Leonardo.
   - Ficam em `public/agentes/*.webp` (recortados) e `*.webm` (vídeos com transparência, em loop).
-  - Os vídeos são trocados pelas imagens via JS, fora de Safari/iPhone e sem movimento reduzido.
+  - Os vídeos são trocados pelas imagens via JS (WebM no Chrome; MP4 empilhado em canvas no iPhone, Safari e Firefox), exceto com movimento reduzido.
   - O mascote não tem mais o cabo.
   - Os prompts estão em `.impeccable/prompts-agentes.md` e `.impeccable/prompts-animacao.md`.
   - O material bruto fica em `animar/`, que é ignorado pelo git.
@@ -33,6 +33,13 @@
 - **Final:** "Próxima missão: o seu negócio.", com o mascote flutuando ao lado.
 - **Ícone da aba:** símbolo do ASTRO (planeta com anel e lua âmbar).
 - **Imagens antigas removidas do `public/`:** as cenas do estúdio e os prints antigos, inclusive o do pilates. Continuam no histórico do git.
+- **Personagens animados no iPhone (15/12):**
+  - O WebM com transparência só aparece em navegadores baseados no Chrome.
+  - Para iPhone, Safari e Firefox existe agora `public/agentes/*.mp4`: um MP4 H.264 "empilhado", com a cor em cima e a máscara embaixo, gerado do WebM com o ffmpeg (`alphaextract` + `vstack`).
+  - Um canvas WebGL em `src/site.js` (`canvasEmpilhado`) junta as duas metades.
+  - Se o play for recusado (modo de economia do iPhone) ou faltar WebGL, fica a imagem parada.
+- **README reescrito** para o ASTRO, com prints em `docs/screenshots/`.
+- **Sobras removidas:** `public/patrick/`, `tools/gerar-cenas.py` e `tools/preparar-foto.py`.
 - **Imagem de compartilhamento (og-image):** refeita com o céu, a marca ASTRO, o título e o mascote acenando. A fonte é `tools/og-image.html`, e as meta tags usam `og-image.jpg?v=2` para furar o cache das redes.
 - **Pendências:**
   - escrever o DESIGN.md;

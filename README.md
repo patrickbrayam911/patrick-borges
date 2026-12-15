@@ -33,7 +33,9 @@ Quem responde no WhatsApp é o próprio Patrick.
 - **A tripulação.** Os três agentes de IA (ÓRBITA no atendimento, PULSAR na agenda, SONDA nos relatórios) e o mascote
   são personagens 3D animados em vídeo com fundo transparente.
   - Os vídeos só carregam quando a seção chega perto da tela.
-  - No Safari e no iPhone, que não mostram esse tipo de vídeo, aparecem as imagens paradas.
+  - No Chrome, no Edge e no Android eles tocam como WebM com fundo transparente.
+  - No iPhone, no Safari e no Firefox, que não mostram essa transparência, tocam como um MP4 "empilhado" (a cor em
+    cima e a máscara embaixo), que um `<canvas>` WebGL junta em tempo real.
 - **Contagem regressiva.** "Como funciona" fica presa na tela e a rolagem conduz a contagem de T−3 a T−0, um passo
   por número. No zero, o astronauta decola.
 - **Uma cor de ação.** Tudo é noite, e o âmbar (a estrela cadente) só aparece nos preços, no botão do WhatsApp, no
@@ -44,7 +46,7 @@ Quem responde no WhatsApp é o próprio Patrick.
   - Com movimento reduzido, nada se mexe: a contagem vira uma lista e a órbita fica parada.
   - Sem JavaScript, a órbita vira uma grade.
   - Foco visível, link para pular ao conteúdo e textos alternativos em todas as imagens.
-  - Sem framework: o JavaScript da página tem menos de 10 kB comprimido.
+  - Sem framework: o JavaScript da página tem cerca de 10 kB comprimido.
 - **Honesto.** Os projetos são mostruários do próprio Patrick, e não há depoimento nem número inventado.
 
 ## Stack
@@ -58,7 +60,7 @@ Quem responde no WhatsApp é o próprio Patrick.
 - **Personagens:**
   - imagens e vídeos gerados no Gemini e no Leonardo AI;
   - o fundo foi recortado em Python (Pillow, NumPy, SciPy);
-  - os vídeos foram convertidos com o ffmpeg para WebM VP9 com transparência.
+  - os vídeos foram convertidos com o ffmpeg para WebM VP9 com transparência e para MP4 H.264 empilhado.
 - Design conduzido com a skill [impeccable](https://github.com/pbakaus/impeccable). O negócio está descrito em
   `PRODUCT.md`, e a direção e os prompts ficam em `.impeccable/`.
 - Publicado na [Vercel](https://vercel.com): cada envio para o `main` vai ao ar sozinho.
@@ -81,7 +83,7 @@ node tools/captura.mjs http://127.0.0.1:5173/ <pasta> 1440 900 print '#projetos'
 ```
 index.html                  # a página inteira
 src/
-├─ site.js                  # céu, WhatsApp com mensagem pronta, órbita, contagem e personagens animados
+├─ site.js                  # céu, WhatsApp com mensagem pronta, órbita, contagem e personagens animados (WebM ou canvas WebGL)
 ├─ site.css                 # cores, fontes, seções, responsivo e movimento
 └─ efeitos/
    ├─ orbita-imagens.js     # a galeria em órbita (Orbit Images)
@@ -89,7 +91,7 @@ src/
    └─ surgir.js             # os textos que sobem ao rolar
 public/
 ├─ ceu/                     # o vídeo do céu (mp4 e webm, 1280×720) e o pôster
-├─ agentes/                 # ÓRBITA, PULSAR, SONDA e o mascote: webp parado + webm animado
+├─ agentes/                 # ÓRBITA, PULSAR, SONDA e o mascote: webp parado, webm e mp4 empilhado
 ├─ projetos/orbita/*.webp   # uma imagem de cada projeto (640×400)
 ├─ og-image.jpg             # imagem de compartilhamento (1200×630)
 ├─ favicon.svg              # o símbolo do ASTRO (+ PNGs de 32 e 180 px)

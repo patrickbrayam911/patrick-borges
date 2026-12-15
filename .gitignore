@@ -6,3 +6,8 @@ dist/
 *.log
 qa/
 .impeccable/review/
+
+# Vídeos originais do Gemini (ficam só na pasta)
+gemini_generated_video_*.mp4
+/video1.mp4
+/video2.mp4

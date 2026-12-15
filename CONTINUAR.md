@@ -1,4 +1,96 @@
-# Onde paramos (14/12/2026)
+# Onde paramos (14/12/2026, noite) — LER ISTO PRIMEIRO
+
+## Atualização: o site virou ASTRO (salvo em commit no ramo `noite-ao-dia`, NÃO enviado)
+
+- **Marca:** o site agora se chama **ASTRO**.
+  - Símbolo de planeta com órbita no topo.
+  - O Patrick continua sendo quem atende ("quem responde sou eu, Patrick"; as mensagens do WhatsApp começam com "Olá, Patrick!").
+  - Rodapé: "© ASTRO, por Patrick Borges".
+- **Título:** "Do primeiro contato ao lançamento, comigo."
+  - Fonte larga (Archivo, `font-stretch` 125%), grande.
+  - Animação palavra por palavra (sobe do desfoque); "lançamento" acende em âmbar.
+- **Vídeo do céu:** a 60% da velocidade (`playbackRate` 0.6).
+- **Fonte de dados/legendas:** IBM Plex Mono (`@fontsource/ibm-plex-mono`).
+- **Ordem da página:**
+  1. herói;
+  2. faixa infinita;
+  3. vitrine (janela 3D);
+  4. preços;
+  5. tripulação;
+  6. como funciona;
+  7. final.
+- **Preços:** "painel de embarque", com as colunas Missão, Investimento, O que vai a bordo e Embarque.
+  - Os valores e os textos dos pacotes não mudaram.
+  - Ao passar o mouse, um rastro âmbar corre pela linha.
+- **Tripulação (seção nova):** os agentes de IA aparecem como astronautas.
+  - Os três são reais, escolhidos pelo Patrick:
+    - **ÓRBITA**: atendimento no WhatsApp;
+    - **PULSAR**: agendamento;
+    - **SONDA**: relatórios e planilhas.
+  - Não inventar outros agentes.
+  - Cada um tem um capacete desenhado em SVG, com a ferramenta no visor.
+  - Um astronauta flutua na seção.
+- **Como funciona:** cards T−3, T−2, T−1 e T−0, com o último aceso.
+  - O Patrick **reprovou** a trajetória com cometa animado e prefere cards.
+- **Animações inspiradas no wuzi.com.br** (só a ideia do movimento, sem copiar o visual):
+  - o topo vira uma cápsula de vidro ao rolar;
+  - etiquetas âmbar flutuantes com cursor no herói;
+  - faixa âmbar inclinada e infinita com os serviços;
+  - janela de navegador 3D que se endireita ao rolar, com um site de exemplo do "Café Aurora", marcado como **exemplo ilustrativo**;
+  - astronauta à deriva.
+- **Textos novos para o Patrick conferir:**
+  - as etiquetas ("Preço fechado antes de começar", "Você fala direto com quem faz");
+  - "Sob medida, não modelo pronto.";
+  - as descrições dos agentes.
+- **Pendências:**
+  - o Patrick aprovar tudo isso;
+  - a og-image ainda é a antiga, e falta refazer com o céu e a marca ASTRO;
+  - DESIGN.md;
+  - **push só com o OK do Patrick**, porque o `main` publica na Vercel na hora.
+- **Não entram no git:** os vídeos originais `gemini_generated_video_bc64ea4c.mp4`, `video1.mp4` e `video2.mp4`, que ficam só na pasta.
+
+## Antes disso (14/12/2026, fim do dia)
+
+## Atualização: "Da noite ao dia"
+
+- **No ramo `noite-ao-dia`:**
+  - a página nova foi feita com a skill impeccable;
+  - está sem commit e não foi enviada ao GitHub.
+- **Respostas do Patrick:**
+  - o preço aparece já na primeira tela;
+  - só há as seções de preços e de como funciona;
+  - o site é para o Brasil todo, sem página de Curitiba.
+- **Direção escolhida:** "Da noite ao dia".
+  - O céu vai da foto chuvosa à noite, passa pelo azul de chuva e pelo amanhecer âmbar e chega ao dia claro.
+  - A direção está registrada em `.impeccable/surfaces/index-html.md`.
+- **Depois, o vídeo do Patrick** (`gemini_generated_video_bc64ea4c.mp4`, na raiz do repositório):
+  - o vídeo virou o fundo da primeira tela (`public/ceu/`: mp4, webm, pôster e o quadro final);
+  - a página fica noite até o fim;
+  - o âmbar continua nos preços e nos botões;
+  - o vídeo original não entra no commit;
+  - depois ele gerou `video1.mp4` e `video2.mp4`, mais nítidos (o Gemini só entrega 1280×720 deitado);
+  - o site usa o `video1`, com loop emendado por uma transição suave de 1 s;
+  - o `video2` é a alternativa;
+  - nenhum dos vídeos originais entra no commit.
+- **React Bits** (escolhas do Patrick: Star Border e o surgir ao rolar):
+  - os dois foram portados para JavaScript puro em `src/efeitos/`;
+  - a licença está em `LICENSES/react-bits.md`;
+  - o `vite.config.js` mantém o aviso no build;
+  - Blur Text, Spotlight e Click Spark foram oferecidos e ficaram de fora.
+  - o vídeo fica fixo atrás da página inteira, com painéis translúcidos nos preços e nos passos.
+- **Revisão final:** foi feita e as correções foram aplicadas.
+  - Fica opcional uma foto da mesa de dia para a seção final, que gastaria créditos do Higgsfield.
+- **Próximo passo:**
+  - o Patrick aprova a página;
+  - depois vem o DESIGN.md (documenter da impeccable);
+  - por fim, o commit no ramo.
+- **Arquivos:**
+  - os arquivos antigos `src/estudio.css` e `estudio.js` foram apagados;
+  - o código novo está em `src/site.css` e `src/site.js`.
+
+---
+
+# Situação anterior (14/12/2026)
 
 Este documento serve para retomar o site principal do Patrick em outra sessão.
 

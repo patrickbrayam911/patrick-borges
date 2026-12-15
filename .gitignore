@@ -11,3 +11,12 @@ qa/
 gemini_generated_video_*.mp4
 /video1.mp4
 /video2.mp4
+
+# Imagens brutas dos agentes (o site usa public/agentes/*.webp)
+/ORBITA-GEM.jpeg
+/PULSAR.jpeg
+/SONDA.jpeg
+/Mascote flutuando.jpeg
+
+# Imagens e vídeos de trabalho para animar os bonecos
+/animar/

@@ -1,4 +1,44 @@
-# Onde paramos (14/12/2026, noite) — LER ISTO PRIMEIRO
+# Onde paramos (15/12/2026) — LER ISTO PRIMEIRO
+
+## Atualização: ASTRO publicado (no `main`, no ar na Vercel)
+
+- **No ar:** https://patrick-borges.vercel.app
+  - O `main` foi avançado até o ramo `noite-ao-dia` e enviado com o OK do Patrick.
+- **Ordem da página:**
+  1. herói, mais alto e sem as etiquetas flutuantes;
+  2. projetos em órbita;
+  3. preços;
+  4. tripulação;
+  5. contagem regressiva;
+  6. final.
+  - A faixa âmbar foi removida a pedido. O escuro do herói some antes da borda, para não ficar emenda.
+- **Projetos em órbita:**
+  - Componente Orbit Images do React Bits, portado para JS puro em `src/efeitos/orbita-imagens.js`, com crédito a Dominik Koch em `LICENSES/react-bits.md`.
+  - São 8 projetos com 1 tela cada (`public/projetos/orbita/`): Patas & Afeto, Mundo 3D, Lumen Solar, ARAGON, Áurea, Brasa Burger, Vértice Advocacia e Casa Firme.
+  - O projeto da frente acende na lista de baixo.
+  - **Fora da lista:**
+    - o pilates, que é de cliente real;
+    - o Go Imports (AUTOMOTIVO), que o Patrick não quer usar agora.
+  - As descrições dos 5 projetos novos foram resumidas dos READMEs; o Patrick pode revisar.
+  - Os prints do ARAGON usam só dados de demonstração.
+- **Tripulação:** os bonecos 3D foram gerados pelo Patrick no Gemini/Leonardo.
+  - Ficam em `public/agentes/*.webp` (recortados) e `*.webm` (vídeos com transparência, em loop).
+  - Os vídeos são trocados pelas imagens via JS, fora de Safari/iPhone e sem movimento reduzido.
+  - O mascote não tem mais o cabo.
+  - Os prompts estão em `.impeccable/prompts-agentes.md` e `.impeccable/prompts-animacao.md`.
+  - O material bruto fica em `animar/`, que é ignorado pelo git.
+- **Como funciona:** contagem regressiva presa na tela (T−3 a T−0), conduzida pela rolagem.
+  - No T−0 o astronauta decola.
+  - Sem JS ou com movimento reduzido, vira uma lista simples.
+- **Final:** "Próxima missão: o seu negócio.", com o mascote flutuando ao lado.
+- **Ícone da aba:** símbolo do ASTRO (planeta com anel e lua âmbar).
+- **Imagens antigas removidas do `public/`:** as cenas do estúdio e os prints antigos, inclusive o do pilates. Continuam no histórico do git.
+- **Pendências:**
+  - refazer a og-image com o céu e a marca ASTRO, porque a atual ainda é a antiga;
+  - escrever o DESIGN.md;
+  - o Patrick revisar os textos novos.
+
+## Antes disso (14/12/2026, noite)
 
 ## Atualização: o site virou ASTRO (salvo em commit no ramo `noite-ao-dia`, NÃO enviado)
 

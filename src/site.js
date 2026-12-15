@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './site.css';
 import { starBorder } from './efeitos/star-border.js';
 import { surgir } from './efeitos/surgir.js';
+import { orbitaImagens } from './efeitos/orbita-imagens.js';
 
 const raiz = document.documentElement;
 raiz.classList.add('js');
@@ -48,7 +49,6 @@ mostrarControle();
 
 // O véu: o céu escurece até 55% enquanto se lê e volta a clarear no fim da página.
 let quadro = 0;
-const janela = document.querySelector('[data-janela]');
 function atualizarVeu() {
   quadro = 0;
   const vh = window.innerHeight;
@@ -59,19 +59,45 @@ function atualizarVeu() {
   raiz.style.setProperty('--veu', (0.55 * Math.min(entrando, 0.25 + 0.75 * saindo)).toFixed(3));
   // A barra do topo vira cápsula assim que a página sai do lugar.
   raiz.classList.toggle('rolou', y > 40);
-  // A janela da vitrine se endireita enquanto entra na tela.
-  if (janela) {
-    let abre = 1;
-    if (!semMovimento) {
-      const r = janela.getBoundingClientRect();
-      abre = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
-    }
-    janela.style.setProperty('--abre', abre.toFixed(3));
-  }
 }
 window.addEventListener('scroll', () => { if (!quadro) quadro = requestAnimationFrame(atualizarVeu); }, { passive: true });
 window.addEventListener('resize', atualizarVeu);
 atualizarVeu();
+
+// A contagem regressiva: a seção fica presa e a rolagem conta de T−3 a T−0; no fim o astronauta decola.
+const contagem = document.querySelector('[data-contagem]');
+if (contagem && !semMovimento) {
+  contagem.classList.add('viva');
+  const grupos = [
+    [...contagem.querySelectorAll('.contagem-digitos > span')],
+    [...contagem.querySelectorAll('.passo')],
+    [...contagem.querySelectorAll('.contagem-regua > span:not(.contagem-regua-linha)')],
+  ];
+  let passoAtual = -1;
+  let quadroContagem = 0;
+  const contar = () => {
+    quadroContagem = 0;
+    const r = contagem.getBoundingClientRect();
+    const curso = Math.max(1, r.height - window.innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / curso));
+    // T−3, T−2 e T−1 ficam com 20% da rolagem cada; o T−0 fica com o resto, e a decolagem acontece nele.
+    const passo = Math.min(3, Math.floor(p / 0.2));
+    contagem.style.setProperty('--p', Math.min(1, p / 0.6).toFixed(3));
+    contagem.style.setProperty('--l', Math.min(1, Math.max(0, (p - 0.72) / 0.28)).toFixed(3));
+    if (passo !== passoAtual) {
+      passoAtual = passo;
+      for (const grupo of grupos) {
+        grupo.forEach((el, i) => {
+          el.classList.toggle('agora', i === passo);
+          el.classList.toggle('foi', i < passo);
+        });
+      }
+    }
+  };
+  window.addEventListener('scroll', () => { if (!quadroContagem) quadroContagem = requestAnimationFrame(contar); }, { passive: true });
+  window.addEventListener('resize', contar);
+  contar();
+}
 
 // ---------------------------------------------------------------------------
 // Título: cada palavra sobe do desfoque, uma depois da outra, junto com a
@@ -102,6 +128,96 @@ const fontePronta = document.fonts ? document.fonts.ready : Promise.resolve();
 Promise.race([Promise.all([videoPronto, fontePronta]), new Promise((ok) => setTimeout(ok, 1200))]).then(() => {
   requestAnimationFrame(() => requestAnimationFrame(() => raiz.classList.add('chegou')));
 });
+
+// ---------------------------------------------------------------------------
+// Projetos: as telas giram em órbita em volta do título (Orbit Images, React Bits).
+// O projeto da imagem que está na frente acende na lista; passar o mouse ou o
+// foco num projeto da lista traz uma tela dele para a frente.
+// ---------------------------------------------------------------------------
+const orbita = document.querySelector('[data-orbita]');
+if (orbita) {
+  const itens = [...orbita.querySelectorAll('[data-orbit-item]')];
+  const lista = [...document.querySelectorAll('.projeto[data-projeto]')];
+  const estreito = window.matchMedia('(max-width: 699px)');
+  let marcado = '';
+  const marcar = (projeto) => {
+    if (projeto === marcado) return;
+    marcado = projeto;
+    lista.forEach((li) => li.classList.toggle('em-foco', li.dataset.projeto === projeto));
+  };
+  const comum = { baseWidth: 1400, rotation: -8, itemAspect: 0.625, depth: 0.6, pathWidth: 1.5, pathDash: 4, hoverSpeed: 0.3 };
+  const orbitaCtl = orbitaImagens(orbita, () => (estreito.matches
+    ? { ...comum, radiusX: 560, radiusY: 330, itemSize: 300, duration: 40 }
+    : { ...comum, radiusX: 620, radiusY: 215, itemSize: 200, duration: 48 }), {
+    aoEscolher: (i) => marcar(itens[i].dataset.projeto),
+  });
+  // A tela do projeto que está mais perto da frente (o caminho mais curto).
+  const maisPerto = (projeto) => {
+    const f = orbitaCtl.naFrente();
+    const n = itens.length;
+    let melhor = -1, menor = Infinity;
+    itens.forEach((it, i) => {
+      if (it.dataset.projeto !== projeto) return;
+      const d = Math.abs(((i - f + n + n / 2) % n) - n / 2);
+      if (d < menor) { menor = d; melhor = i; }
+    });
+    return melhor;
+  };
+  lista.forEach((li) => {
+    const trazer = () => { orbitaCtl.trazerParaFrente(maisPerto(li.dataset.projeto)); marcar(li.dataset.projeto); };
+    li.addEventListener('pointerenter', trazer);
+    li.addEventListener('focusin', trazer);
+  });
+  // Enquanto gira sozinha, a lista acompanha a imagem da frente.
+  let visivelOrbita = false;
+  new IntersectionObserver(([e]) => { visivelOrbita = e.isIntersecting; }).observe(orbita);
+  marcar(itens[orbitaCtl.naFrente()].dataset.projeto);
+  setInterval(() => {
+    if (visivelOrbita && !lista.some((li) => li.matches(':hover, :focus-within'))) {
+      marcar(itens[orbitaCtl.naFrente()].dataset.projeto);
+    }
+  }, 400);
+}
+
+// ---------------------------------------------------------------------------
+// Bonecos animados: o vídeo (WebM com transparência) entra no lugar da imagem.
+// Safari e iPhone não mostram a transparência desse formato: lá fica a imagem.
+// O vídeo carrega um pouco antes de aparecer, troca de lugar ainda fora da tela
+// e só toca enquanto está visível.
+// ---------------------------------------------------------------------------
+const ua = navigator.userAgent;
+const semAlfa = /AppleWebKit/.test(ua) && !/Chrome|Chromium|Edg|OPR|Android/.test(ua);
+const testeVideo = document.createElement('video');
+if (!semMovimento && !semAlfa && testeVideo.canPlayType('video/webm; codecs="vp9"')) {
+  const tocar = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (e.isIntersecting) e.target.play().catch(() => {});
+      else e.target.pause();
+    }
+  }, { threshold: 0.1 });
+  const preparar = new IntersectionObserver((entradas) => {
+    for (const e of entradas) {
+      if (!e.isIntersecting) continue;
+      preparar.unobserve(e.target);
+      const img = e.target;
+      const video = document.createElement('video');
+      video.className = `${img.className} anima-video`;
+      video.muted = true;
+      video.loop = true;
+      video.playsInline = true;
+      video.setAttribute('aria-hidden', 'true');
+      video.setAttribute('disablepictureinpicture', '');
+      video.preload = 'auto';
+      video.src = img.dataset.anima;
+      video.addEventListener('loadeddata', () => {
+        img.replaceWith(video);
+        tocar.observe(video);
+      }, { once: true });
+      video.load();
+    }
+  }, { rootMargin: '100% 0px' });
+  document.querySelectorAll('img[data-anima]').forEach((img) => preparar.observe(img));
+}
 
 // ---------------------------------------------------------------------------
 // React Bits: a luz de estrela na borda dos botões principais e o surgir ao rolar.

@@ -1,6 +1,6 @@
 # React Bits
 
-Os efeitos em `src/efeitos/star-border.js` (Star Border) e `src/efeitos/surgir.js` (Animated Content) foram adaptados para JavaScript puro a partir do React Bits: https://github.com/DavidHDev/react-bits
+Os efeitos em `src/efeitos/star-border.js` (Star Border), `src/efeitos/surgir.js` (Animated Content) e `src/efeitos/orbita-imagens.js` (Orbit Images, componente criado por Dominik Koch: https://x.com/dominikkoch) foram adaptados para JavaScript puro a partir do React Bits: https://github.com/DavidHDev/react-bits
 
 MIT + Commons Clause License Condition v1.0
 

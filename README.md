@@ -62,7 +62,7 @@ Quem responde no WhatsApp é o próprio Patrick.
   - o fundo foi recortado em Python (Pillow, NumPy, SciPy);
   - os vídeos foram convertidos com o ffmpeg para WebM VP9 com transparência e para MP4 H.264 empilhado.
 - Design conduzido com a skill [impeccable](https://github.com/pbakaus/impeccable). O negócio está descrito em
-  `PRODUCT.md`, e a direção e os prompts ficam em `.impeccable/`.
+  `PRODUCT.md`, o sistema visual em `DESIGN.md`, e a direção e os prompts ficam em `.impeccable/`.
 - Publicado na [Vercel](https://vercel.com): cada envio para o `main` vai ao ar sozinho.
 
 ## Rodando localmente
@@ -103,6 +103,7 @@ tools/
 docs/screenshots/           # os prints deste README
 LICENSES/react-bits.md      # a licença e os créditos dos efeitos
 PRODUCT.md                  # o negócio
+DESIGN.md                   # o sistema visual: cores, fontes, componentes e regras ("Missão noturna")
 CONTINUAR.md                # onde o trabalho parou
 ```
 

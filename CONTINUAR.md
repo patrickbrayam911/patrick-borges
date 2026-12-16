@@ -38,12 +38,12 @@
   - Para iPhone, Safari e Firefox existe agora `public/agentes/*.mp4`: um MP4 H.264 "empilhado", com a cor em cima e a máscara embaixo, gerado do WebM com o ffmpeg (`alphaextract` + `vstack`).
   - Um canvas WebGL em `src/site.js` (`canvasEmpilhado`) junta as duas metades.
   - Se o play for recusado (modo de economia do iPhone) ou faltar WebGL, fica a imagem parada.
+- **DESIGN.md escrito (16/12):** a frase-guia é "Missão noturna", escolhida pelo Patrick, e o arquivo traz as regras visuais extraídas do CSS. O complemento fica em `.impeccable/design.json`.
+- **Textos dos 8 projetos aprovados pelo Patrick (16/12).**
 - **README reescrito** para o ASTRO, com prints em `docs/screenshots/`.
 - **Sobras removidas:** `public/patrick/`, `tools/gerar-cenas.py` e `tools/preparar-foto.py`.
 - **Imagem de compartilhamento (og-image):** refeita com o céu, a marca ASTRO, o título e o mascote acenando. A fonte é `tools/og-image.html`, e as meta tags usam `og-image.jpg?v=2` para furar o cache das redes.
-- **Pendências:**
-  - escrever o DESIGN.md;
-  - o Patrick revisar os textos novos.
+- **Pendências:** nenhuma em aberto. Ideias novas entram seguindo o `DESIGN.md`.
 
 ## Antes disso (14/12/2026, noite)
 
@@ -91,7 +91,6 @@
   - as descrições dos agentes.
 - **Pendências:**
   - o Patrick aprovar tudo isso;
-  - DESIGN.md;
   - **push só com o OK do Patrick**, porque o `main` publica na Vercel na hora.
 - **Não entram no git:** os vídeos originais `gemini_generated_video_bc64ea4c.mp4`, `video1.mp4` e `video2.mp4`, que ficam só na pasta.
 

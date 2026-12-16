@@ -1,0 +1,464 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-16T03:30:52+00:00",
+  "title": "Design System: ASTRO",
+  "extensions": {
+    "colorMeta": {
+      "noite": {
+        "role": "neutral",
+        "displayName": "Noite",
+        "canonical": "#05080d",
+        "tonalRamp": [
+          "#1d2430",
+          "#2b3c5a",
+          "#345488",
+          "#446db1",
+          "#688bc5",
+          "#90aad4",
+          "#c1cde1",
+          "#eff1f5"
+        ]
+      },
+      "ceu": {
+        "role": "neutral",
+        "displayName": "Céu",
+        "canonical": "#101a26",
+        "tonalRamp": [
+          "#1e252f",
+          "#2d4058",
+          "#385b85",
+          "#4976ac",
+          "#6c93c1",
+          "#93b0d2",
+          "#c2d0e0",
+          "#eff2f5"
+        ]
+      },
+      "ambar": {
+        "role": "primary",
+        "displayName": "Âmbar estrela cadente",
+        "canonical": "#f2a65a",
+        "tonalRamp": [
+          "#382614",
+          "#704215",
+          "#af5e0e",
+          "#e37a12",
+          "#f0963d",
+          "#f4b271",
+          "#f0d1b2",
+          "#f8f2ec"
+        ]
+      },
+      "ambar-claro": {
+        "role": "primary",
+        "displayName": "Âmbar claro",
+        "canonical": "#f6b874",
+        "tonalRamp": [
+          "#392714",
+          "#714414",
+          "#b1620b",
+          "#e67f0f",
+          "#f29b3b",
+          "#f6b66f",
+          "#f1d3b1",
+          "#f8f3ec"
+        ]
+      },
+      "brilho": {
+        "role": "primary",
+        "displayName": "Brilho",
+        "canonical": "#fff4e2",
+        "tonalRamp": [
+          "#3b2b11",
+          "#774f0d",
+          "#bd7500",
+          "#f59800",
+          "#ffb02e",
+          "#ffc566",
+          "#f6daac",
+          "#f9f4eb"
+        ]
+      },
+      "papel": {
+        "role": "neutral",
+        "displayName": "Papel",
+        "canonical": "#ede6dc",
+        "tonalRamp": [
+          "#2d2720",
+          "#534531",
+          "#7d6440",
+          "#a28153",
+          "#b89c75",
+          "#cbb79a",
+          "#ddd3c5",
+          "#f4f3f0"
+        ]
+      },
+      "titulo": {
+        "role": "neutral",
+        "displayName": "Título",
+        "canonical": "#f6f1ea",
+        "tonalRamp": [
+          "#2f281e",
+          "#58462d",
+          "#846539",
+          "#ab8349",
+          "#c09d6d",
+          "#d1b894",
+          "#e0d4c2",
+          "#f5f3ef"
+        ]
+      },
+      "apoio": {
+        "role": "neutral",
+        "displayName": "Apoio",
+        "canonical": "#c3c9d2",
+        "tonalRamp": [
+          "#232629",
+          "#3b414a",
+          "#515c6c",
+          "#69778c",
+          "#8893a5",
+          "#a8b0bd",
+          "#ccd0d6",
+          "#f1f2f3"
+        ]
+      },
+      "texto-cartao": {
+        "role": "neutral",
+        "displayName": "Texto de cartão",
+        "canonical": "#b9c1cc",
+        "tonalRamp": [
+          "#23262a",
+          "#3a414b",
+          "#505c6d",
+          "#67778e",
+          "#8694a7",
+          "#a6b1bf",
+          "#cbd0d7",
+          "#f1f2f3"
+        ]
+      },
+      "cinza": {
+        "role": "neutral",
+        "displayName": "Cinza",
+        "canonical": "#aab3c0",
+        "tonalRamp": [
+          "#232629",
+          "#3a414a",
+          "#505c6c",
+          "#68778d",
+          "#8794a6",
+          "#a7b0be",
+          "#ccd0d7",
+          "#f1f2f3"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#0e0d0c",
+        "tonalRamp": [
+          "#282625",
+          "#46423e",
+          "#665e57",
+          "#847a71",
+          "#9e968e",
+          "#b8b2ad",
+          "#d4d1ce",
+          "#f3f2f2"
+        ]
+      },
+      "fio": {
+        "role": "neutral",
+        "displayName": "Fio",
+        "canonical": "rgb(237 230 220 / 0.14)"
+      },
+      "vidro": {
+        "role": "neutral",
+        "displayName": "Vidro",
+        "canonical": "rgb(8 13 21 / 0.55)"
+      },
+      "azul-pulsar": {
+        "role": "secondary",
+        "displayName": "Azul PULSAR",
+        "canonical": "#7fb0ff",
+        "tonalRamp": [
+          "#11213b",
+          "#0d3677",
+          "#0048bd",
+          "#005ef5",
+          "#2e7eff",
+          "#66a1ff",
+          "#acc8f6",
+          "#ebf1f9"
+        ]
+      },
+      "verde-sonda": {
+        "role": "secondary",
+        "displayName": "Verde SONDA",
+        "canonical": "#7fd6a8",
+        "tonalRamp": [
+          "#1b3126",
+          "#275e41",
+          "#2e8f5c",
+          "#3bb977",
+          "#61cc93",
+          "#8bdab0",
+          "#bee4d0",
+          "#eff6f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Só o h1 do herói."
+      },
+      "palco": {
+        "displayName": "Palco",
+        "purpose": "O título-cena do fim: \"Próxima missão: o seu negócio.\""
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "O h2 de cada seção."
+      },
+      "numero": {
+        "displayName": "Número",
+        "purpose": "Os dígitos da contagem regressiva."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nomes de pacote, projeto e passo."
+      },
+      "marca": {
+        "displayName": "Marca",
+        "purpose": "\"ASTRO\" no topo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Todo o texto corrido."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Dados curtos em mono: tipo, manutenção, função, régua."
+      },
+      "label-caps": {
+        "displayName": "Label caps",
+        "purpose": "Cabeçalho do painel de preços."
+      }
+    },
+    "shadows": [
+      {
+        "name": "flutuacao",
+        "value": "drop-shadow(0 24px 30px rgb(0 0 0 / 0.55))",
+        "purpose": "O mascote no topo da tripulação, na contagem e no fim."
+      },
+      {
+        "name": "flutuacao-cartao",
+        "value": "drop-shadow(0 14px 18px rgb(0 0 0 / 0.45))",
+        "purpose": "Os personagens dentro dos cartões."
+      },
+      {
+        "name": "imagem-orbita",
+        "value": "0 14px 32px rgb(0 0 0 / 0.5)",
+        "purpose": "As imagens dos projetos na órbita."
+      },
+      {
+        "name": "capsula",
+        "value": "0 12px 32px -8px rgb(0 0 0 / 0.6)",
+        "purpose": "O topo depois de rolar."
+      },
+      {
+        "name": "texto-ceu",
+        "value": "0 0.06em 0.5em rgb(2 4 8 / 0.55)",
+        "purpose": "h1 e títulos sobre o céu (text-shadow)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "sai",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "A curva padrão de entrada e de transição."
+      },
+      {
+        "name": "surgir",
+        "value": "0.8s cubic-bezier(0.215, 0.61, 0.355, 1), translateY(40px)",
+        "purpose": "Blocos que sobem uma vez ao entrar na tela."
+      },
+      {
+        "name": "chegada",
+        "value": "filter 2.2s / transform 2.8s",
+        "purpose": "O céu sai do escuro (brightness 0.1 → 1) na chegada."
+      },
+      {
+        "name": "titulo-palavras",
+        "value": "0.9s, atraso de 0.25s + 0.11s por palavra",
+        "purpose": "As palavras do h1 sobem do desfoque (blur 10px)."
+      },
+      {
+        "name": "deriva",
+        "value": "11s ease-in-out infinite alternate",
+        "purpose": "O mascote flutuando (translate e rotate de −4° a 14°)."
+      },
+      {
+        "name": "astro-boia",
+        "value": "4.6s ease-in-out infinite alternate",
+        "purpose": "Os agentes parados balançando nos cartões."
+      },
+      {
+        "name": "contagem",
+        "value": "opacity e filter 0.7s, transform 0.9s",
+        "purpose": "Dígitos e passos entram de baixo com desfoque e saem por cima."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "botao-cheio",
+        "value": "480px"
+      },
+      {
+        "name": "nav",
+        "value": "640px"
+      },
+      {
+        "name": "orbita-movel",
+        "value": "700px"
+      },
+      {
+        "name": "agentes",
+        "value": "800px"
+      },
+      {
+        "name": "painel",
+        "value": "900px"
+      },
+      {
+        "name": "projetos-4",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão principal",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "A ação principal: abre o WhatsApp com mensagem pronta.",
+      "html": "<a class=\"ds-botao\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z\"/><path d=\"M8.5 10h7M8.5 13.5h4.5\"/></svg>Falar com o Patrick no WhatsApp</a>",
+      "css": ".ds-botao{display:inline-flex;align-items:center;gap:.6rem;min-height:3.5rem;padding:.9rem 1.5rem;background:#f2a65a;color:#0e0d0c;font:620 1.0625rem/1.2 'Archivo Variable', 'Archivo', system-ui, sans-serif;text-decoration:none;border-radius:3px;transition:background-color .3s cubic-bezier(.16,1,.3,1),transform .3s cubic-bezier(.16,1,.3,1)}.ds-botao:hover{background:#f6b874}.ds-botao:active{transform:translateY(1px)}.ds-botao:focus-visible{outline:2px solid #f2a65a;outline-offset:3px}"
+    },
+    {
+      "name": "Botão pequeno",
+      "kind": "button",
+      "refersTo": "button-small",
+      "description": "O WhatsApp no topo.",
+      "html": "<a class=\"ds-botao-p\" href=\"#\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.7A8.4 8.4 0 1 1 21 11.5z\"/><path d=\"M8.5 10h7M8.5 13.5h4.5\"/></svg>WhatsApp</a>",
+      "css": ".ds-botao-p{display:inline-flex;align-items:center;gap:.5rem;min-height:2.5rem;padding:.45rem .95rem;background:#f2a65a;color:#0e0d0c;font:620 .9375rem/1.2 'Archivo Variable', 'Archivo', system-ui, sans-serif;text-decoration:none;border-radius:3px}.ds-botao-p:hover{background:#f6b874}.ds-botao-p:active{transform:translateY(1px)}.ds-botao-p:focus-visible{outline:2px solid #f2a65a;outline-offset:3px}"
+    },
+    {
+      "name": "Cápsula do topo",
+      "kind": "nav",
+      "refersTo": "nav-capsula",
+      "description": "O topo depois de rolar: vidro solto no céu.",
+      "html": "<nav class=\"ds-capsula\"><span class=\"ds-marca\"><svg width=\"26\" height=\"26\" viewBox=\"0 0 32 32\" aria-hidden=\"true\"><ellipse cx=\"16\" cy=\"16\" rx=\"14\" ry=\"5.5\" transform=\"rotate(-28 16 16)\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\".55\"/><circle cx=\"16\" cy=\"16\" r=\"5\" fill=\"currentColor\"/><circle cx=\"27.2\" cy=\"9.6\" r=\"2.2\" fill=\"#f2a65a\"/></svg>ASTRO</span><a href=\"#\">Projetos</a><a href=\"#\">Preços</a><a class=\"ds-cta\" href=\"#\">WhatsApp</a></nav>",
+      "css": ".ds-capsula{display:flex;align-items:center;gap:1.5rem;height:3.4rem;padding:0 .35rem 0 1.1rem;background:rgb(10 16 26/.62);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgb(237 230 220/.14);border-radius:999px;box-shadow:0 12px 32px -8px rgb(0 0 0/.6);font:400 .9375rem/1 'Archivo Variable', 'Archivo', system-ui, sans-serif;color:#aab3c0}.ds-marca{display:inline-flex;align-items:center;gap:.55rem;margin-right:auto;color:#ede6dc;font-weight:720;font-stretch:125%;letter-spacing:.06em;font-size:1.15rem}.ds-capsula a{color:inherit;text-decoration:none;transition:color .2s}.ds-capsula a:hover{color:#ede6dc}.ds-capsula a:focus-visible{outline:2px solid #f2a65a;outline-offset:3px}.ds-capsula .ds-cta{background:#f2a65a;color:#0e0d0c;padding:.6rem 1rem;border-radius:999px;font-weight:620}.ds-capsula .ds-cta:hover{background:#f6b874;color:#0e0d0c}"
+    },
+    {
+      "name": "Pacote do painel de embarque",
+      "kind": "custom",
+      "refersTo": "painel",
+      "description": "Uma linha de preço no painel de vidro, com o cometa ao passar o mouse.",
+      "html": "<div class=\"ds-painel\"><a class=\"ds-pacote\" href=\"#\"><span class=\"ds-nome\">Essencial</span><span class=\"ds-valor\">R$ 600</span><span class=\"ds-desc\">Página única com as informações do seu negócio e o WhatsApp com mensagem pronta.</span><span class=\"ds-manut\">Manutenção opcional · R$ 60/mês</span><span class=\"ds-quero\">Quero o Essencial<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></span></a></div>",
+      "css": ".ds-painel{background:rgb(8 13 21/.55);backdrop-filter:blur(18px) saturate(1.25);border:1px solid rgb(237 230 220/.12);border-radius:12px;overflow:hidden;font-family:'Archivo Variable', 'Archivo', system-ui, sans-serif;color:#ede6dc}.ds-pacote{position:relative;display:grid;grid-template-columns:1fr auto;gap:.5rem 1rem;padding:1.6rem 1.25rem;color:inherit;text-decoration:none;transition:background-color .35s cubic-bezier(.16,1,.3,1)}.ds-pacote::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgb(242 166 90/0) 55%,#f2a65a 92%,#fff4e2);transform:scaleX(0);transform-origin:left}.ds-pacote:hover{background:rgb(242 166 90/.05)}.ds-pacote:hover::after,.ds-pacote:focus-visible::after{transform:scaleX(1);transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-pacote:focus-visible{outline:2px solid #f2a65a;outline-offset:-2px}.ds-nome{font-size:1.2rem;font-weight:650;font-stretch:118%;letter-spacing:-.02em}.ds-valor{color:#f2a65a;font-size:2rem;font-weight:700;font-stretch:125%;letter-spacing:-.035em}.ds-desc{grid-column:1/-1;color:#b9c1cc}.ds-manut{grid-column:1/-1;font:400 .8125rem 'IBM Plex Mono', ui-monospace, monospace;color:#aab3c0}.ds-quero{grid-column:1/-1;display:inline-flex;align-items:center;gap:.45rem;font-weight:600;text-decoration:underline;text-decoration-color:rgb(242 166 90/.6)}.ds-pacote:hover .ds-quero{color:#f2a65a}"
+    },
+    {
+      "name": "Cartão de agente",
+      "kind": "card",
+      "refersTo": "card-agente",
+      "description": "Um tripulante: cena com halo da cor do agente, nome e função.",
+      "html": "<article class=\"ds-agente\"><div class=\"ds-cena\"><div class=\"ds-astro\" aria-hidden=\"true\"></div></div><h3><span class=\"ds-anome\">ÓRBITA</span><span class=\"ds-funcao\">Atendimento no WhatsApp</span></h3><p>Responde seus clientes e passa a conversa para você quando o assunto pede uma pessoa.</p></article>",
+      "css": ".ds-agente{max-width:20rem;padding:1.6rem 1.5rem 1.75rem;background:rgb(8 13 21/.55);backdrop-filter:blur(18px);border:1px solid rgb(237 230 220/.12);border-radius:12px;color:#ede6dc;font-family:'Archivo Variable', 'Archivo', system-ui, sans-serif;transition:border-color .4s cubic-bezier(.16,1,.3,1),transform .4s cubic-bezier(.16,1,.3,1)}.ds-agente:hover{border-color:rgb(242 166 90/.4);transform:translateY(-3px)}.ds-agente:focus-within{outline:2px solid #f2a65a;outline-offset:3px}.ds-cena{height:12rem;border-radius:10px;display:grid;place-items:center;background:radial-gradient(60% 55% at 50% 58%,rgb(242 166 90/.22),transparent 70%)}.ds-astro{width:5rem;height:7.5rem;border-radius:40% 40% 30% 30%;background:linear-gradient(#ede6dc,#b9c1cc);filter:drop-shadow(0 14px 18px rgb(0 0 0/.45))}.ds-agente h3{margin:1.25rem 0 0;display:grid;gap:.2rem}.ds-anome{font-size:1.5rem;font-weight:720;font-stretch:125%;letter-spacing:.04em}.ds-funcao{font:500 .8125rem 'IBM Plex Mono', ui-monospace, monospace;color:#f2a65a;letter-spacing:.02em}.ds-agente p{margin:.75rem 0 0;color:#b9c1cc}"
+    },
+    {
+      "name": "Projeto da lista",
+      "kind": "custom",
+      "refersTo": "link-seta",
+      "description": "Item da lista de projetos; acende quando a imagem dele está na frente da órbita.",
+      "html": "<div class=\"ds-projeto ds-em-foco\"><h3><span class=\"ds-pnome\">Patas &amp; Afeto</span><span class=\"ds-tipo\">Pet shop</span></h3><p>Landing page com a câmera passeando pela loja conforme você rola.</p><a href=\"#\">Ver o site<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-projeto{display:grid;gap:.5rem;max-width:18rem;padding:1.25rem 0 1.4rem;border-top:1px solid rgb(237 230 220/.14);font-family:'Archivo Variable', 'Archivo', system-ui, sans-serif;color:#ede6dc}.ds-projeto h3{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:.35rem .75rem}.ds-pnome{font-size:1.25rem;font-weight:680;font-stretch:115%}.ds-tipo{font:500 .75rem 'IBM Plex Mono', ui-monospace, monospace;color:#aab3c0}.ds-projeto p{margin:0;color:#c3c9d2}.ds-projeto a{justify-self:start;display:inline-flex;align-items:center;gap:.4rem;font-weight:600;color:#ede6dc;text-decoration:underline;text-decoration-color:rgb(242 166 90/.55);text-underline-offset:.3em}.ds-projeto a:hover{color:#f2a65a}.ds-projeto a:focus-visible{outline:2px solid #f2a65a;outline-offset:3px}.ds-projeto a svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-projeto a:hover svg{transform:translateX(5px)}.ds-em-foco{border-top-color:#f2a65a}.ds-em-foco .ds-pnome{color:#f2a65a}.ds-em-foco .ds-tipo{color:#ede6dc}"
+    },
+    {
+      "name": "Régua da contagem",
+      "kind": "custom",
+      "refersTo": "tag-mono",
+      "description": "Quanto falta para o lançamento: linha de fio que se preenche em âmbar.",
+      "html": "<div class=\"ds-regua\" style=\"--p:.66\"><span class=\"ds-linha\"></span><span>T−3</span><span>T−2</span><span class=\"ds-agora\">T−1</span><span>T−0</span></div>",
+      "css": ".ds-regua{position:relative;display:flex;justify-content:space-between;padding-top:.9rem;font:400 .8125rem 'IBM Plex Mono', ui-monospace, monospace;color:#aab3c0;max-width:30rem}.ds-linha{position:absolute;inset:0 0 auto;height:1px;background:rgb(237 230 220/.14)}.ds-linha::after{content:'';position:absolute;inset:0;background:#f2a65a;transform-origin:left;transform:scaleX(var(--p,0))}.ds-agora{color:#f2a65a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Missão noturna",
+    "overview": "O site inteiro é uma missão espacial que acontece de noite. O visitante chega num céu estrelado em vídeo, vê os projetos em órbita, confere o painel de embarque (preços), conhece a tripulação, acompanha a contagem regressiva e termina na \"próxima missão\": o negócio dele. Uma seção nova entra como mais uma etapa da missão, nunca como um bloco de site genérico.\n\nO céu é o palco e nunca acaba: um único vídeo fica preso atrás da página e só escurece por baixo do texto, sem amanhecer, dia ou seção clara. Sobre ele há vidro escuro, tipografia larga e uma única luz quente, o âmbar da estrela cadente, que aponta para o que se pode fazer. A seriedade vem da precisão (dados em fonte mono, réguas, painéis), e o calor vem dos personagens e da voz em primeira pessoa do Patrick.\n\nO site precisa parecer moderno, sério e com impacto visual. Não pode parecer brinquedo, template, agência cara e distante nem \"hacker\". O Patrick recusou: a arte de massinha e de brinquedo, as etiquetas flutuando no herói, a faixa infinita em âmbar, a janela de projetos com abas, os passos em cartões genéricos, a trajetória de foguete e a corda presa no mascote.",
+    "keyCharacteristics": [
+      "Noite contínua: um céu em vídeo atrás de tudo, com véu escuro controlado pela rolagem.",
+      "Uma cor de ação: o âmbar, como rastro de estrela cadente.",
+      "Títulos em Archivo larga (118 a 125% de largura) e dados em IBM Plex Mono.",
+      "Vidro escuro com borda fina no lugar de cartões sólidos.",
+      "Movimento conduzido pela rolagem, sempre com versão parada.",
+      "Personagens 3D (a tripulação) com acabamento de produto premium."
+    ],
+    "rules": [
+      {
+        "name": "A Regra da Estrela Cadente",
+        "body": "O âmbar marca ação, preço ou \"o que está acontecendo agora\". Nunca vira fundo de área grande nem enfeite. Teste: numa tela qualquer, cada uso do âmbar responde \"onde clico?\", \"quanto custa?\" ou \"em que ponto estou?\".",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Noite Contínua",
+        "body": "Nenhuma seção tem fundo sólido próprio. Tudo fica sobre o mesmo céu fixo, escurecido pelo véu (`--veu`) e por degradês de #05080d. Não há seção clara, branca ou de dia.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Largura",
+        "body": "Quanto mais importante o título, mais largo ele é (de 115 a 125%), e o corpo fica sempre na largura normal. A fonte mono é só para dados curtos, nunca para frases ou parágrafos.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Vidro",
+        "body": "Painéis não têm sombra: são vidro com borda fina. Só ganha sombra o que flutua (personagens, imagens da órbita, a cápsula do topo).",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra do Movimento Opcional",
+        "body": "Tudo que se mexe tem uma versão parada que funciona: movimento reduzido, sem JavaScript ou iPhone em modo de economia. A rolagem conduz; nada roda em loop chamativo perto do texto.",
+        "section": "components"
+      },
+      {
+        "name": "A Regra da Tripulação Fixa",
+        "body": "A tripulação é só ÓRBITA (atendimento, âmbar), PULSAR (agendamento, azul), SONDA (relatórios, verde) e o mascote. Todos têm o mesmo traço 3D premium (traje fosco off-white, viseira escura com olhos acesos, luz de contorno âmbar) e são gerados sobre fundo liso escuro para recorte, com os prompts de `.impeccable/prompts-agentes.md`.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do manter o céu fixo atrás de tudo e escurecer só com o véu e com degradês de #05080d.",
+      "Do usar o âmbar (#f2a65a) apenas em ação, preço, foco e no item \"da vez\".",
+      "Do escrever títulos em Archivo larga (118 a 125%) com tracking negativo e `text-wrap: balance`.",
+      "Do colocar dados curtos em IBM Plex Mono (0.75 a 0.8125rem), com corpo na largura normal.",
+      "Do usar vidro escuro (rgb(8 13 21 / 0.55), blur de 18px, borda de 1px) para painéis e cartões.",
+      "Do entrar com movimento usando a curva `cubic-bezier(0.16, 1, 0.3, 1)` e dar a toda animação uma versão parada.",
+      "Do ligar cada botão de ação ao WhatsApp com mensagem pronta e falar em primeira pessoa (\"eu desenho e programo\").",
+      "Do contar seções novas como etapas da missão (embarque, tripulação, contagem, próxima missão)."
+    ],
+    "donts": [
+      "Don't criar seções claras, de dia ou com fundo sólido próprio.",
+      "Don't usar arte de massinha, plástico ou brinquedo nos personagens, nem foguete com trajetória ou corda no mascote.",
+      "Don't pôr etiquetas flutuando no herói, faixa infinita (marquee) em âmbar ou janela de projetos com abas.",
+      "Don't usar o âmbar como fundo de área grande, nem misturar dourado solene com preto.",
+      "Don't usar mono em frases, nem títulos em largura normal ao lado de outros largos.",
+      "Don't dar sombra a painéis; a sombra é só do que flutua.",
+      "Don't inventar depoimentos, números ou agentes além de ÓRBITA, PULSAR e SONDA.",
+      "Don't fazer o site parecer template, agência cara e distante ou \"hacker\"."
+    ]
+  }
+}
